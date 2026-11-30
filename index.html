@@ -1,0 +1,2276 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chúc Mừng Sinh Nhật Chị Như Ý Tuổi 20 ✨</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(1.5deg); }
+    }
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes riseParticle {
+      0% { opacity: 0; transform: translateY(0) scale(0.5); }
+      20% { opacity: 1; transform: translateY(-14px) scale(1.1); }
+      100% { opacity: 0; transform: translateY(-95px) scale(0.9); }
+    }
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes screenShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-10px, 6px); }
+      40% { transform: translate(10px, -8px); }
+      60% { transform: translate(-8px, -4px); }
+      80% { transform: translate(8px, 6px); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.7) translateY(20px); }
+      70% { transform: scale(1.04) translateY(-4px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .float-slow { animation: floatSlow 3s ease-in-out infinite; }
+    .spin-disc { animation: spinDisc 4s linear infinite; }
+    .page-enter { animation: pageEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .shake-hit { animation: screenShake 0.45s ease-in-out; }
+    .pop-in { animation: popIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .float-particle {
+      position: absolute;
+      pointer-events: none;
+      animation: riseParticle 1.35s ease-out forwards;
+    }
+  </style>
+</head>
+<body id="app-body" style="--background:#fff5f7;--foreground:#3d2c3e;--card:rgba(255,255,255,0.9);--muted-foreground:#755b70;--border:rgba(244,63,94,0.2);" class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen relative overflow-x-hidden select-none">
+  <!-- Fireworks & Confetti Canvas -->
+  <canvas id="fx-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+  <!-- Ambient Dark Overlay for 15s Wish Countdown -->
+  <div id="wish-dim-overlay" class="fixed inset-0 bg-black/75 pointer-events-none opacity-0 transition-opacity duration-700 z-20"></div>
+
+  <!-- Top Bar: Step Progress + Music Pill -->
+  <header id="top-bar" class="hidden fixed top-0 inset-x-0 z-40 px-4 py-3 flex items-center justify-between max-w-2xl mx-auto">
+    <div class="flex items-center gap-2 bg-[var(--card)]/90 backdrop-blur border border-[var(--border)] px-3.5 py-2 rounded-full shadow-sm">
+      <button data-step="1" class="step-dot w-2.5 h-2.5 rounded-full bg-rose-500 transition-all cursor-pointer" title="Trang 1: Bé Mèo"></button>
+      <button data-step="2" class="step-dot w-2.5 h-2.5 rounded-full bg-rose-500/25 transition-all cursor-pointer" title="Trang 2: Lá Thư"></button>
+      <button data-step="3" class="step-dot w-2.5 h-2.5 rounded-full bg-rose-500/25 transition-all cursor-pointer" title="Trang 3: Kỷ Niệm"></button>
+      <button data-step="4" class="step-dot w-2.5 h-2.5 rounded-full bg-rose-500/25 transition-all cursor-pointer" title="Trang 4: Bánh Kem & Quà"></button>
+      <button data-step="5" class="step-dot w-2.5 h-2.5 rounded-full bg-rose-500/25 transition-all cursor-pointer" title="Trang 5: Lời Hẹn"></button>
+      <span id="step-label" class="text-xs font-semibold text-[var(--muted-foreground)] ml-1.5">1 / 5</span>
+    </div>
+
+    <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--card)]/90 backdrop-blur border border-[var(--border)] shadow-sm">
+      <button id="music-toggle-btn" class="w-8 h-8 rounded-full bg-rose-500 text-white flex items-center justify-center cursor-pointer shadow-sm" aria-label="Phát hoặc tạm dừng nhạc">
+        <span id="vinyl-disc" class="text-sm">🎵</span>
+      </button>
+      <div class="hidden sm:flex flex-col max-w-[130px]">
+        <span id="music-title" class="text-xs font-semibold truncate">Happy Birthday ✨</span>
+        <span id="music-status" class="text-xs text-[var(--muted-foreground)]">Đang phát...</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- PAGE 0: INTRO GIFT BOX                                    -->
+  <!-- ========================================================= -->
+  <main id="page-0" class="min-h-screen flex items-center justify-center p-5">
+    <div class="max-w-md w-full bg-[var(--card)] border border-[var(--border)] rounded-3xl p-8 text-center shadow-xl page-enter">
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-rose-500/15 text-rose-500 text-xs font-semibold mb-6">
+        <span>✨</span>
+        <span>Một bất ngờ nhỏ mừng chị Như Ý tuổi 20</span>
+      </div>
+
+      <div id="open-gift-btn" role="button" tabindex="0" class="float-slow w-32 h-32 mx-auto mb-6 cursor-pointer relative group" aria-label="Mở hộp quà">
+        <div class="w-32 h-8 bg-gradient-to-r from-rose-400 via-rose-500 to-pink-500 rounded-xl relative z-10 shadow-md group-hover:-translate-y-1.5 transition-transform">
+          <div class="w-5 h-full bg-amber-300 mx-auto"></div>
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 w-14 h-5 flex justify-between">
+            <span class="w-6 h-5 border-4 border-amber-300 rounded-full -rotate-12 bg-amber-200/40"></span>
+            <span class="w-6 h-5 border-4 border-amber-300 rounded-full rotate-12 bg-amber-200/40"></span>
+          </div>
+        </div>
+        <div class="w-28 h-22 mx-auto -mt-0.5 bg-gradient-to-b from-rose-400 to-rose-600 rounded-b-2xl relative shadow-lg flex justify-center">
+          <div class="w-5 h-full bg-amber-300"></div>
+        </div>
+      </div>
+
+      <h1 class="text-2xl font-bold mb-2">Chào tuổi 20 rực rỡ của chị Như Ý 🎂</h1>
+      <p class="text-sm text-[var(--muted-foreground)] leading-relaxed mb-7">
+        Long đã chuẩn bị từng trang nhỏ này để gửi tới chị. Chị mở từng trang một từ từ thôi nhé!
+      </p>
+
+      <button id="start-btn" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-white text-sm font-bold shadow-lg hover:scale-105 active:scale-95 transition cursor-pointer">
+        <span>Bắt đầu mở từng trang</span>
+        <span>✨</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- MULTI-PAGE CONTAINER (Pages 1 to 5)                       -->
+  <!-- ========================================================= -->
+  <div id="pages-wrapper" class="hidden min-h-screen flex items-center justify-center px-4 pt-20 pb-10">
+    <div class="max-w-xl w-full">
+
+      <!-- ===================================================== -->
+      <!-- PAGE 1: LIVE2D-STYLE FLUFFY CAT MASCOT                -->
+      <!-- ===================================================== -->
+      <section id="page-1" class="story-page bg-[var(--card)] border border-[var(--border)] rounded-3xl p-6 shadow-xl space-y-4 page-enter">
+        <div class="text-center space-y-1">
+          <span class="text-xs font-bold uppercase tracking-wider text-rose-500">Trang 1 • Sứ giả đặc biệt</span>
+          <h2 class="text-xl font-bold">Làm quen với Bé Mèo Bơ 🐾</h2>
+        </div>
+
+        <div id="cat-speech" class="bg-[var(--background)] border border-[var(--border)] rounded-2xl px-4 py-3 text-sm font-medium text-center shadow-sm transition-all">
+          Meow~ Chào chị Như Ý nhân vật chính tuổi 20! Xoa đầu, gãi cằm hoặc đùa với bé một chút trước khi bé đưa thư của Long nhé! 🐾
+        </div>
+
+        <div id="cat-stage" class="relative w-full h-80 rounded-2xl bg-gradient-to-b from-amber-500/10 via-rose-500/5 to-rose-500/10 border border-[var(--border)] overflow-hidden cursor-pointer touch-none">
+          <canvas id="cat-canvas" class="w-full h-full block"></canvas>
+          <div id="cat-particles" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+          <div class="absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[var(--card)]/90 border border-[var(--border)] text-xs text-[var(--muted-foreground)] whitespace-nowrap pointer-events-none">
+            Xoa trực tiếp lên đầu, má, cằm hoặc tay mèo • Di chuột để mèo nhìn theo
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-2">
+          <button id="btn-cat-head" class="px-3.5 py-2 rounded-full bg-[var(--background)] border border-[var(--border)] text-xs font-semibold hover:bg-rose-500 hover:text-white hover:border-rose-500 transition cursor-pointer">
+            🤚 Xoa đầu êm
+          </button>
+          <button id="btn-cat-chin" class="px-3.5 py-2 rounded-full bg-[var(--background)] border border-[var(--border)] text-xs font-semibold hover:bg-rose-500 hover:text-white hover:border-rose-500 transition cursor-pointer">
+            ✨ Gãi cằm
+          </button>
+          <button id="btn-cat-fish" class="px-3.5 py-2 rounded-full bg-[var(--background)] border border-[var(--border)] text-xs font-semibold hover:bg-rose-500 hover:text-white hover:border-rose-500 transition cursor-pointer">
+            🐟 Đút bánh cá
+          </button>
+          <button id="btn-cat-toy" class="px-3.5 py-2 rounded-full bg-[var(--background)] border border-[var(--border)] text-xs font-semibold hover:bg-rose-500 hover:text-white hover:border-rose-500 transition cursor-pointer">
+            🪄 Đùa cần câu mèo
+          </button>
+        </div>
+
+        <div class="pt-2 flex justify-end">
+          <button data-next="2" class="next-page-btn inline-flex items-center gap-2 px-6 py-3 rounded-full bg-rose-500 text-white text-xs font-bold shadow-md hover:bg-rose-600 transition cursor-pointer">
+            <span>Nhận lá thư từ Bé Mèo</span>
+            <span>💌 →</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- PAGE 2: LETTER FOR AGE 20                             -->
+      <!-- ===================================================== -->
+      <section id="page-2" class="story-page hidden bg-[var(--card)] border border-[var(--border)] rounded-3xl p-6 sm:p-8 shadow-xl space-y-5 page-enter">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-rose-500">Trang 2 • Đôi lời gửi tuổi 20</span>
+            <h2 class="text-xl font-bold mt-0.5">Đôi dòng nhỏ em gửi chị 💌</h2>
+          </div>
+          <span class="text-2xl">🌸</span>
+        </div>
+
+        <div class="space-y-3.5 text-sm leading-relaxed text-[var(--foreground)] bg-[var(--background)]/70 border border-[var(--border)] rounded-2xl p-5 select-text">
+          <p>
+            Chúc mừng sinh nhật tuổi 20 của chị Như Ý nhé! Ngưỡng cửa đôi mươi nghe vừa trưởng thành lại vừa rực rỡ, em mong hôm nay của chị từ sáng tới tối đều ngập tràn những điều làm chị mỉm cười.
+          </p>
+          <p>
+            Dù tụi mình cũng mới đang trong khoảng thời gian tìm hiểu nhau thôi, nhưng thú thật là càng nói chuyện, em càng quý sự ấm áp, tinh tế và năng lượng rất riêng ở chị.
+          </p>
+          <p>
+            Không dám viết những lời quá hoa mỹ đâu, em chỉ muốn chúc tuổi 20 của chị luôn dịu dàng, mọi dự định đều thuận lợi. Và nếu được... hy vọng trong chặng đường tuổi 20 này, chị vẫn cho phép em được đồng hành và hiểu chị thêm nhiều chút nữa nhé.
+          </p>
+          <div class="pt-2 text-right font-semibold text-rose-500 text-xs sm:text-sm">
+            — Từ Long, người em vẫn luôn để tâm tới chị ✨
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-1">
+          <button data-prev="1" class="prev-page-btn px-4 py-2.5 rounded-full border border-[var(--border)] text-xs font-semibold hover:bg-[var(--background)] transition cursor-pointer">
+            ← Quay lại với Mèo
+          </button>
+          <button data-next="3" class="next-page-btn inline-flex items-center gap-2 px-6 py-3 rounded-full bg-rose-500 text-white text-xs font-bold shadow-md hover:bg-rose-600 transition cursor-pointer">
+            <span>Mở góc ảnh xinh của chị</span>
+            <span>📸 →</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- PAGE 3: POLAROID PHOTO GALLERY (WITH 3 UPLOADED PHOTOS)-->
+      <!-- ===================================================== -->
+      <section id="page-3" class="story-page hidden bg-[var(--card)] border border-[var(--border)] rounded-3xl p-6 shadow-xl space-y-5 page-enter">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-rose-500">Trang 3 • Những khung hình</span>
+            <h2 class="text-xl font-bold mt-0.5">Góc lưu giữ khoảnh khắc 📸</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Chạm vào từng tấm ảnh để phóng to xem rõ hơn nhé</p>
+          </div>
+        </div>
+
+        <div id="polaroid-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+
+        <div class="flex items-center justify-between pt-2">
+          <button data-prev="2" class="prev-page-btn px-4 py-2.5 rounded-full border border-[var(--border)] text-xs font-semibold hover:bg-[var(--background)] transition cursor-pointer">
+            ← Xem lại thư
+          </button>
+          <button data-next="4" class="next-page-btn inline-flex items-center gap-2 px-6 py-3 rounded-full bg-rose-500 text-white text-xs font-bold shadow-md hover:bg-rose-600 transition cursor-pointer">
+            <span>Mang bánh kem 3D tuổi 20 ra</span>
+            <span>🎂 →</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- PAGE 4: 3D BIRTHDAY CAKE + 15s WISH + BLACKOUT RESCUE -->
+      <!-- ===================================================== -->
+      <section id="page-4" class="story-page hidden relative z-30 bg-[var(--card)] border border-[var(--border)] rounded-3xl p-6 shadow-xl text-center space-y-4 page-enter">
+        <div id="cake-normal-view" class="space-y-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-rose-500">Trang 4 • Khoảnh khắc tuổi 20</span>
+            <h2 id="wish-heading" class="text-xl font-bold mt-0.5">Ước nguyện trước chiếc bánh tuổi 20 🕯️</h2>
+            <p id="wish-guide" class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1 max-w-md mx-auto">
+              Chị bấm nút bên dưới để dành trọn 15 giây nhắm mắt hoặc nhìn vào ngọn nến và gửi gắm điều ước tuổi 20 của chị nhé.
+            </p>
+          </div>
+
+          <!-- 3D Bakery Birthday Cake Canvas Stage -->
+          <div id="cake-stage-wrap" class="relative w-full max-w-md h-80 mx-auto rounded-2xl bg-gradient-to-b from-rose-950/20 via-amber-500/10 to-rose-500/15 border border-[var(--border)] overflow-hidden shadow-inner">
+            <canvas id="cake-3d-canvas" class="w-full h-full block cursor-pointer" title="Chạm vào nến để thổi sau khi ước xong"></canvas>
+
+            <!-- 15s Countdown Pill Badge -->
+            <div id="countdown-badge" class="hidden absolute top-3 right-3 px-3.5 py-1.5 rounded-full bg-amber-500 text-white text-xs font-extrabold shadow-lg animate-pulse">
+              ⏳ <span id="countdown-sec">15</span>s
+            </div>
+          </div>
+
+          <!-- 15s Progress Bar -->
+          <div id="wish-progress-wrap" class="hidden max-w-xs mx-auto space-y-1.5">
+            <div class="w-full h-2.5 rounded-full bg-[var(--background)] overflow-hidden border border-[var(--border)]">
+              <div id="wish-progress-bar" class="h-full bg-gradient-to-r from-amber-400 to-rose-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p id="wish-timer-text" class="text-xs font-semibold text-amber-400">Đang ước nguyện... còn 15 giây</p>
+          </div>
+
+          <!-- Action Controls for Wish Ritual -->
+          <div id="wish-controls" class="space-y-2.5 pt-1">
+            <button id="btn-start-wish" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-amber-500 to-rose-500 text-white text-xs sm:text-sm font-bold shadow-lg hover:scale-105 transition cursor-pointer">
+              <span>🕯️ Bắt đầu 15 giây ước nguyện</span>
+            </button>
+            <div>
+              <button id="btn-blow-now" class="hidden inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white text-sm font-bold shadow-xl animate-bounce cursor-pointer">
+                <span>💨 Chạm vào đây (hoặc bánh kem) để thổi nến!</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="page4-back-wrap" class="flex justify-start pt-1">
+            <button data-prev="3" class="prev-page-btn px-4 py-2 rounded-full border border-[var(--border)] text-xs font-semibold hover:bg-[var(--background)] transition cursor-pointer">
+              ← Quay lại góc ảnh
+            </button>
+          </div>
+        </div>
+
+        <!-- =================================================== -->
+        <!-- SURPRISE STAGE 4B: BLACKOUT & SAD CAT RESCUE        -->
+        <!-- =================================================== -->
+        <div id="blackout-rescue-view" class="hidden rounded-2xl bg-[#09070d] text-white p-6 space-y-4 border border-rose-500/30 shadow-2xl pop-in">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/20 text-red-300 text-xs font-bold animate-pulse">
+            <span>⚡ BÙM!! SỰ CỐ BẤT NGỜ</span>
+          </div>
+          <h3 class="text-lg font-bold text-rose-200">Ơ kìa... Chị thổi nến mạnh quá làm tắt luôn đèn rồi!! 😱</h3>
+          <p id="rescue-speech" class="text-xs sm:text-sm text-gray-300 max-w-md mx-auto leading-relaxed bg-white/5 border border-white/10 rounded-2xl p-3.5">
+            "Meow hu hu... Chị ơi cứu bé với!! Tự nhiên tối thui làm bé sợ quá, bé đang giữ hộp quà bí mật anh Long dặn mang tặng chị mà bị kẹt trong bóng tối rồi... Chị mau bấm cứu bé với!! 😭💧"
+          </p>
+
+          <div class="relative w-full max-w-sm h-64 mx-auto rounded-2xl bg-[#050408] overflow-hidden border border-white/10">
+            <canvas id="rescue-cat-canvas" class="w-full h-full block cursor-pointer"></canvas>
+          </div>
+
+          <button id="btn-rescue-cat" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-400 via-rose-500 to-pink-500 text-white text-sm font-extrabold shadow-[0_0_25px_rgba(244,63,94,0.7)] animate-bounce hover:scale-105 transition cursor-pointer">
+            <span>🆘 Giải cứu Bé Mèo ngay!</span>
+          </button>
+        </div>
+
+        <!-- =================================================== -->
+        <!-- SURPRISE STAGE 4C: RESCUED! SHIN-CHAN BOWL GIFT     -->
+        <!-- =================================================== -->
+        <div id="shin-gift-view" class="hidden space-y-4 pop-in">
+          <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-500/15 text-amber-500 text-xs font-bold">
+            <span>🎉 GIẢI CỨU THÀNH CÔNG • MÓN QUÀ BÍ MẬT</span>
+          </div>
+          <h3 class="text-xl font-extrabold text-rose-500">Tadaaa! Bé Mèo mang quà của Long ra cho chị rồi nè 🐾🎁</h3>
+
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-2xl p-4 max-w-md mx-auto text-xs sm:text-sm leading-relaxed space-y-1.5 shadow-sm">
+            <p class="font-semibold text-[var(--foreground)]">
+              "Meowww~ Cảm ơn chị đã bật đèn cứu em!! 🥳 Đây là món quà mà <span class="text-rose-500 font-bold">Long</span> muốn em gửi tới chị: <span class="font-bold text-amber-500">Một chiếc bát hình Shin - Cậu Bé Bút Chì</span> siêu đáng yêu!"
+            </p>
+            <p class="text-rose-500 font-bold">
+              💌 Long nhắn là: "Đây là món quà mà Long muốn gửi tới chị, và sẽ mua cho chị sớm thôi nha!"
+            </p>
+          </div>
+
+          <!-- 3D Illustrated Crayon Shin-chan Bowl + Happy Cat Canvas -->
+          <div class="relative w-full max-w-md h-72 mx-auto rounded-2xl bg-gradient-to-b from-amber-400/15 via-rose-500/10 to-pink-500/15 border-2 border-amber-400/40 overflow-hidden shadow-inner">
+            <canvas id="shin-bowl-canvas" class="w-full h-full block"></canvas>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <button id="btn-replay-cake" class="px-4 py-2.5 rounded-full border border-[var(--border)] text-xs font-semibold hover:bg-[var(--background)] transition cursor-pointer">
+              🕯️ Xem lại bánh kem
+            </button>
+            <button data-next="5" class="next-page-btn inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white text-xs sm:text-sm font-bold shadow-lg hover:scale-105 transition cursor-pointer">
+              <span>Còn một câu hỏi cuối cùng Long muốn hỏi chị...</span>
+              <span>💝 →</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- PAGE 5: NEXT YEAR QUESTION (5-6 JUMPS THEN VANISH)    -->
+      <!-- ===================================================== -->
+      <section id="page-5" class="story-page hidden bg-[var(--card)] border border-[var(--border)] rounded-3xl p-6 sm:p-8 shadow-xl text-center space-y-5 page-enter">
+        <div class="space-y-1">
+          <span class="text-xs font-bold uppercase tracking-wider text-rose-500">Trang cuối • Một lời hẹn nhỏ</span>
+          <h2 class="text-2xl font-bold">Câu hỏi quan trọng nhất hôm nay 🫣</h2>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+          <div class="text-4xl mb-1">🐱💐</div>
+          <p class="text-sm sm:text-base font-semibold leading-relaxed">
+            Sinh nhật tuổi 20 mới chỉ là khởi đầu thôi... Vậy sinh nhật năm sau (và thật nhiều ngày vui sắp tới nữa), chị có muốn đón cùng em không?
+          </p>
+          <p id="runaway-tease" class="text-xs text-rose-500 font-medium min-h-[20px]">
+            (Chị suy nghĩ kỹ nha, Bé Mèo đang nhìn đó 🐾)
+          </p>
+        </div>
+
+        <!-- Runaway Arena -->
+        <div id="choice-arena" class="relative w-full min-h-[190px] flex items-center justify-center gap-4 p-4 rounded-2xl overflow-hidden">
+          <button id="btn-yes" class="z-10 px-7 py-3.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white font-bold text-sm shadow-xl hover:brightness-110 transition-all duration-200 cursor-pointer">
+            Có chứ, đồng ý luôn! 💖
+          </button>
+
+          <button id="btn-no" class="px-5 py-2.5 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] font-semibold text-xs transition-all duration-200 cursor-pointer">
+            Không nha 😝
+          </button>
+        </div>
+
+        <!-- Final Accepted Ticket -->
+        <div id="yes-celebration" class="hidden p-6 rounded-2xl bg-gradient-to-br from-rose-500/20 via-pink-500/15 to-amber-400/20 border-2 border-rose-400 space-y-3 page-enter">
+          <div class="text-3xl">🎟️💖✨</div>
+          <h3 class="text-lg font-extrabold text-rose-500">CHỐT KÈO THÀNH CÔNG!</h3>
+          <p class="text-sm leading-relaxed font-medium">
+            Vé hẹn sinh nhật năm sau (cùng chiếc bát Shin Cậu Bé Bút Chì mà Long sắp tặng chị) đã được chốt sổ rồi nhé! Cảm ơn chị đã xuất hiện và làm những ngày gần đây của em thú vị hơn rất nhiều 🌸
+          </p>
+          <p class="text-xs text-[var(--muted-foreground)] pt-1">
+            Chị chụp màn hình tấm vé này gửi lại cho Long để xác nhận nha! 🐾
+          </p>
+        </div>
+
+        <div class="flex justify-start">
+          <button data-prev="4" class="prev-page-btn px-4 py-2 rounded-full border border-[var(--border)] text-xs font-semibold hover:bg-[var(--background)] transition cursor-pointer">
+            ← Quay lại món quà
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="photo-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div id="modal-backdrop" class="absolute inset-0 bg-black/70"></div>
+    <div class="relative z-10 max-w-md w-full bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 text-center shadow-2xl">
+      <button id="modal-close" class="absolute top-2.5 right-3 w-8 h-8 rounded-full bg-[var(--background)] text-xs font-bold cursor-pointer">✕</button>
+      <img id="modal-img" src="" alt="Kỷ niệm" class="w-full max-h-[70vh] object-contain rounded-xl" />
+      <p id="modal-caption" class="mt-3 text-sm font-semibold"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // =========================================================
+      // 1. MULTI-PAGE NAVIGATION
+      // =========================================================
+      let currentStep = 1;
+      const page0 = document.getElementById('page-0');
+      const pagesWrapper = document.getElementById('pages-wrapper');
+      const topBar = document.getElementById('top-bar');
+      const stepLabel = document.getElementById('step-label');
+      const stepDots = document.querySelectorAll('.step-dot');
+
+      function goToStep(step) {
+        currentStep = step;
+        if (step !== 4) {
+          document.getElementById('wish-dim-overlay').classList.replace('opacity-100', 'opacity-0');
+        }
+        for (let i = 1; i <= 5; i++) {
+          const el = document.getElementById(`page-${i}`);
+          if (i === step) {
+            el.classList.remove('hidden');
+            el.classList.remove('page-enter');
+            void el.offsetWidth;
+            el.classList.add('page-enter');
+          } else {
+            el.classList.add('hidden');
+          }
+        }
+        stepDots.forEach((dot) => {
+          const s = Number(dot.getAttribute('data-step'));
+          dot.className = s === step
+            ? 'step-dot w-6 h-2.5 rounded-full bg-rose-500 transition-all cursor-pointer'
+            : s < step
+              ? 'step-dot w-2.5 h-2.5 rounded-full bg-rose-400/70 transition-all cursor-pointer'
+              : 'step-dot w-2.5 h-2.5 rounded-full bg-rose-500/25 transition-all cursor-pointer';
+        });
+        stepLabel.textContent = `${step} / 5`;
+        if (step === 1) resizeCat();
+        if (step === 4) {
+          resizeCake3D();
+          resizeRescueCat();
+          resizeShinBowl();
+        }
+      }
+
+      document.querySelectorAll('.next-page-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = Number(btn.getAttribute('data-next'));
+          goToStep(next);
+          spawnConfetti(35);
+        });
+      });
+      document.querySelectorAll('.prev-page-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const prev = Number(btn.getAttribute('data-prev'));
+          goToStep(prev);
+        });
+      });
+      stepDots.forEach((dot) => {
+        dot.addEventListener('click', () => goToStep(Number(dot.getAttribute('data-step'))));
+      });
+
+      // =========================================================
+      // 2. MUSIC PLAYER
+      // =========================================================
+      const musicToggleBtn = document.getElementById('music-toggle-btn');
+      const vinylDisc = document.getElementById('vinyl-disc');
+      const musicTitle = document.getElementById('music-title');
+      const musicStatus = document.getElementById('music-status');
+
+      const audioEl = new Audio('assets/music/birthday.mp3');
+      audioEl.loop = true;
+      audioEl.volume = 0.7;
+      let isPlaying = false;
+      let useSynth = false;
+      let audioCtx = null;
+      let synthTimer = null;
+      let noteIdx = 0;
+
+      const melody = [
+        [392.0, 0.75], [392.0, 0.25], [440.0, 1.0], [392.0, 1.0], [523.25, 1.0], [493.88, 2.0],
+        [392.0, 0.75], [392.0, 0.25], [440.0, 1.0], [392.0, 1.0], [587.33, 1.0], [523.25, 2.0],
+        [392.0, 0.75], [392.0, 0.25], [783.99, 1.0], [659.25, 1.0], [523.25, 1.0], [493.88, 1.0], [440.0, 1.5],
+        [698.46, 0.75], [698.46, 0.25], [659.25, 1.0], [523.25, 1.0], [587.33, 1.0], [523.25, 2.4]
+      ];
+
+      function playBell(freq, dur) {
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.11, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(0.25, dur * 1.1));
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + dur * 1.15);
+      }
+
+      function nextNote() {
+        if (!isPlaying || !useSynth) return;
+        const [freq, beats] = melody[noteIdx % melody.length];
+        playBell(freq, beats * 0.42);
+        noteIdx++;
+        synthTimer = setTimeout(nextNote, beats * 420);
+      }
+
+      function startMusic() {
+        isPlaying = true;
+        vinylDisc.classList.add('spin-disc');
+        musicStatus.textContent = 'Đang phát...';
+        if (!useSynth && audioEl.src) {
+          audioEl.play().catch(() => {});
+          return;
+        }
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        clearTimeout(synthTimer);
+        nextNote();
+      }
+
+      function pauseMusic() {
+        isPlaying = false;
+        vinylDisc.classList.remove('spin-disc');
+        musicStatus.textContent = 'Tạm dừng';
+        audioEl.pause();
+        clearTimeout(synthTimer);
+      }
+
+      musicToggleBtn.addEventListener('click', () => (isPlaying ? pauseMusic() : startMusic()));
+
+      // =========================================================
+      // 3. CONFETTI & FIREWORKS CELEBRATION ENGINE
+      // =========================================================
+      const fxCanvas = document.getElementById('fx-canvas');
+      const fxCtx = fxCanvas.getContext('2d');
+      let confettiList = [];
+      let fireworkSparks = [];
+      let fxRunning = false;
+
+      function resizeFx() {
+        fxCanvas.width = window.innerWidth;
+        fxCanvas.height = window.innerHeight;
+      }
+      resizeFx();
+      window.addEventListener('resize', resizeFx);
+
+      function spawnConfetti(count = 65) {
+        const colors = ['#f43f5e', '#fbbf24', '#fb7185', '#c084fc', '#38bdf8', '#f472b6'];
+        for (let i = 0; i < count; i++) {
+          confettiList.push({
+            x: Math.random() * fxCanvas.width,
+            y: -20 - Math.random() * 100,
+            w: 7 + Math.random() * 6,
+            h: 5 + Math.random() * 6,
+            vx: (Math.random() - 0.5) * 4.5,
+            vy: 2.5 + Math.random() * 3.8,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.22,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            life: 1
+          });
+        }
+        ensureFxLoop();
+      }
+
+      function launchFireworkBurst(cx, cy) {
+        const colors = ['#fb7185', '#fbbf24', '#f43f5e', '#a855f7', '#38bdf8', '#fde047'];
+        const baseColor = colors[Math.floor(Math.random() * colors.length)];
+        const count = 52;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.15;
+          const speed = 2.2 + Math.random() * 5.2;
+          fireworkSparks.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            radius: 2.2 + Math.random() * 2,
+            color: Math.random() > 0.25 ? baseColor : '#ffffff',
+            alpha: 1,
+            decay: 0.014 + Math.random() * 0.014
+          });
+        }
+        ensureFxLoop();
+      }
+
+      function launchGrandCelebration() {
+        spawnConfetti(120);
+        const w = fxCanvas.width;
+        const h = fxCanvas.height;
+        [0, 300, 650, 1000, 1350].forEach((delay) => {
+          setTimeout(() => {
+            launchFireworkBurst(w * (0.2 + Math.random() * 0.6), h * (0.18 + Math.random() * 0.35));
+          }, delay);
+        });
+      }
+
+      function ensureFxLoop() {
+        if (!fxRunning) {
+          fxRunning = true;
+          requestAnimationFrame(stepFx);
+        }
+      }
+
+      function stepFx() {
+        fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+        confettiList.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.04;
+          p.rot += p.vRot;
+          if (p.y > fxCanvas.height - 60) p.life -= 0.025;
+          fxCtx.save();
+          fxCtx.globalAlpha = Math.max(0, p.life);
+          fxCtx.translate(p.x, p.y);
+          fxCtx.rotate(p.rot);
+          fxCtx.fillStyle = p.color;
+          fxCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          fxCtx.restore();
+        });
+        confettiList = confettiList.filter((p) => p.life > 0 && p.y < fxCanvas.height + 40);
+
+        fireworkSparks.forEach((s) => {
+          s.x += s.vx;
+          s.y += s.vy;
+          s.vx *= 0.97;
+          s.vy = s.vy * 0.97 + 0.06;
+          s.alpha -= s.decay;
+          fxCtx.save();
+          fxCtx.globalAlpha = Math.max(0, s.alpha);
+          fxCtx.fillStyle = s.color;
+          fxCtx.shadowColor = s.color;
+          fxCtx.shadowBlur = 10;
+          fxCtx.beginPath();
+          fxCtx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+          fxCtx.fill();
+          fxCtx.restore();
+        });
+        fireworkSparks = fireworkSparks.filter((s) => s.alpha > 0);
+
+        if (confettiList.length > 0 || fireworkSparks.length > 0) {
+          requestAnimationFrame(stepFx);
+        } else {
+          fxRunning = false;
+        }
+      }
+
+      // =========================================================
+      // 4. PAGE 1: LIVE2D-STYLE FLUFFY CAT MASCOT
+      // =========================================================
+      const catStage = document.getElementById('cat-stage');
+      const catCanvas = document.getElementById('cat-canvas');
+      const catParticles = document.getElementById('cat-particles');
+      const catSpeech = document.getElementById('cat-speech');
+      const ctx = catCanvas.getContext('2d');
+
+      const catLines = {
+        head: [
+          'Purr~ Chị xoa đầu êm quá đi mất! Long dặn bé phải chúc tuổi 20 của chị thật rạng rỡ đó 🐾',
+          'Meow~ Tay chị ấm ghê! Nghe nói chị lớn hơn Long một chút mà sao nhìn cứ đáng yêu thế ✨',
+          'Gừ gừ... Chị xoa thêm chút nữa là bé bật mí hết bí mật của Long cho chị xem 🤭'
+        ],
+        chin: [
+          'Ưm~ Đúng chỗ ngứa dưới cằm rồi! Thích quá đi meow chị ơi~ 🌸',
+          'Purr purr... Gãi cằm làm bé chỉ muốn nằm im nghe chị kể chuyện tuổi 20 thôi!'
+        ],
+        fish: [
+          'Nhoằm nhoằm~ Bánh cá giòn tan! Cảm ơn chị đẹp tuổi 20 hào phóng nha 🐟✨',
+          'Ăn no rồi! Lát nữa ở trang bánh kem bé còn giữ một món quà bí mật của Long cho chị nữa cơ!'
+        ],
+        toy: [
+          'Meow!! Đứng yên nào ngôi sao nhỏ kia, để bé vồ lấy tặng cho chị! 🪄🐾',
+          'Vồ được rồi nè! Bé bắt hết niềm vui bỏ vào tuổi 20 cho chị rồi đó ✨'
+        ]
+      };
+
+      const spring = {
+        headX: 0, headY: 0, vHeadX: 0, vHeadY: 0,
+        tilt: 0, vTilt: 0,
+        squash: 1, vSquash: 0,
+        earL: 0, vEarL: 0,
+        earR: 0, vEarR: 0
+      };
+
+      let pointer = { x: 0, y: 0, active: false, down: false };
+      let catState = 'idle';
+      let stateTimer = 0;
+      let blinkTimer = 2.4;
+      let isBlinking = false;
+      let t = 0;
+      let fishSnackTimer = 0;
+      let toyWandTimer = 0;
+      let rubDistance = 0;
+      let lastRubPos = { x: 0, y: 0 };
+
+      function resizeCat() {
+        const r = catStage.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        catCanvas.width = (r.width || 440) * dpr;
+        catCanvas.height = (r.height || 320) * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function spawnCatParticles(emojis = ['💗', '✨', '🌸'], count = 4) {
+        for (let i = 0; i < count; i++) {
+          setTimeout(() => {
+            const el = document.createElement('span');
+            el.className = 'float-particle text-lg';
+            el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            el.style.left = `${30 + Math.random() * 40}%`;
+            el.style.top = `${22 + Math.random() * 35}%`;
+            catParticles.appendChild(el);
+            setTimeout(() => el.remove(), 1350);
+          }, i * 110);
+        }
+      }
+
+      let lastLineKey = '';
+      function setCatLine(group) {
+        const arr = catLines[group] || catLines.head;
+        let line = arr[Math.floor(Math.random() * arr.length)];
+        if (arr.length > 1 && line === lastLineKey) {
+          line = arr[(arr.indexOf(line) + 1) % arr.length];
+        }
+        lastLineKey = line;
+        catSpeech.textContent = line;
+      }
+
+      function triggerCatAction(action) {
+        catState = action;
+        if (action === 'petHead') {
+          stateTimer = 2.2;
+          spring.vSquash = -0.07;
+          spring.vEarL = -0.35;
+          spring.vEarR = 0.35;
+          spawnCatParticles(['💗', '🐾', '✨'], 4);
+          setCatLine('head');
+        } else if (action === 'chinScratch') {
+          stateTimer = 2.3;
+          spring.vHeadY = -12;
+          spring.vTilt = 0.15;
+          spawnCatParticles(['🌸', '💖', '✨'], 4);
+          setCatLine('chin');
+        } else if (action === 'eatFish') {
+          stateTimer = 2.6;
+          fishSnackTimer = 2.6;
+          spring.vSquash = 0.09;
+          spawnCatParticles(['🐟', '😋', '✨'], 5);
+          setCatLine('fish');
+        } else if (action === 'playToy') {
+          stateTimer = 3.2;
+          toyWandTimer = 3.2;
+          spring.vSquash = 0.1;
+          spawnCatParticles(['🪄', '⭐', '🐾'], 4);
+          setCatLine('toy');
+        }
+      }
+
+      catStage.addEventListener('pointerdown', (e) => {
+        const r = catStage.getBoundingClientRect();
+        const ny = (e.clientY - r.top) / r.height;
+        pointer.down = true;
+        lastRubPos = { x: e.clientX, y: e.clientY };
+        if (ny < 0.46) triggerCatAction('petHead');
+        else if (ny < 0.64) triggerCatAction('chinScratch');
+        else triggerCatAction('playToy');
+      });
+
+      catStage.addEventListener('pointermove', (e) => {
+        const r = catStage.getBoundingClientRect();
+        if (r.width <= 0) return;
+        pointer.x = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        pointer.y = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        pointer.active = true;
+        if (pointer.down) {
+          const d = Math.hypot(e.clientX - lastRubPos.x, e.clientY - lastRubPos.y);
+          rubDistance += d;
+          lastRubPos = { x: e.clientX, y: e.clientY };
+          if (rubDistance > 65) {
+            rubDistance = 0;
+            catState = 'petHead';
+            stateTimer = 1.6;
+            spring.vSquash = -0.04;
+            spawnCatParticles(['💗', '✨'], 2);
+          }
+        }
+      });
+
+      window.addEventListener('pointerup', () => { pointer.down = false; });
+      catStage.addEventListener('pointerleave', () => { pointer.active = false; });
+
+      document.getElementById('btn-cat-head').addEventListener('click', () => triggerCatAction('petHead'));
+      document.getElementById('btn-cat-chin').addEventListener('click', () => triggerCatAction('chinScratch'));
+      document.getElementById('btn-cat-fish').addEventListener('click', () => triggerCatAction('eatFish'));
+      document.getElementById('btn-cat-toy').addEventListener('click', () => triggerCatAction('playToy'));
+
+      function drawFluffyHeadOn(c, cx, cy, rx, ry) {
+        c.save();
+        c.translate(cx, cy);
+        c.fillStyle = '#FFF5EA';
+        c.strokeStyle = '#6E5048';
+        c.lineWidth = 2.6;
+        c.lineJoin = 'round';
+
+        c.beginPath();
+        c.moveTo(-rx * 0.78, -ry * 0.52);
+        c.bezierCurveTo(-rx * 0.35, -ry * 1.06, rx * 0.35, -ry * 1.06, rx * 0.78, -ry * 0.52);
+        c.quadraticCurveTo(rx * 1.02, -ry * 0.15, rx * 0.98, ry * 0.12);
+        c.lineTo(rx * 1.13, ry * 0.22);
+        c.quadraticCurveTo(rx * 1.0, ry * 0.34, rx * 1.07, ry * 0.44);
+        c.quadraticCurveTo(rx * 0.85, ry * 0.58, rx * 0.62, ry * 0.76);
+        c.bezierCurveTo(rx * 0.25, ry * 1.02, -rx * 0.25, ry * 1.02, -rx * 0.62, ry * 0.76);
+        c.quadraticCurveTo(-rx * 0.85, ry * 0.58, -rx * 1.07, ry * 0.44);
+        c.quadraticCurveTo(-rx * 1.0, ry * 0.34, -rx * 1.13, ry * 0.22);
+        c.lineTo(-rx * 0.98, ry * 0.12);
+        c.quadraticCurveTo(-rx * 1.02, -ry * 0.15, -rx * 0.78, -ry * 0.52);
+        c.closePath();
+
+        const furGrad = c.createLinearGradient(0, -ry, 0, ry);
+        furGrad.addColorStop(0, '#FFF8EE');
+        furGrad.addColorStop(0.75, '#FCEEE0');
+        furGrad.addColorStop(1, '#F5DEC9');
+        c.fillStyle = furGrad;
+        c.fill();
+
+        c.save();
+        c.clip();
+        c.fillStyle = '#F2B880';
+        c.beginPath();
+        c.ellipse(-rx * 0.65, -ry * 0.58, 28, 22, -0.3, 0, Math.PI * 2);
+        c.ellipse(rx * 0.68, -ry * 0.52, 26, 20, 0.3, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = '#E09F67';
+        [-14, 0, 14].forEach((sx, i) => {
+          c.beginPath();
+          c.roundRect(sx - 3.5, -ry * 0.95, 7, i === 1 ? 22 : 16, 4);
+          c.fill();
+        });
+        c.restore();
+        c.stroke();
+
+        c.fillStyle = '#FFF8EE';
+        c.beginPath();
+        c.moveTo(-8, -ry * 0.91);
+        c.quadraticCurveTo(-2, -ry * 1.12, 3, -ry * 0.95);
+        c.quadraticCurveTo(9, -ry * 1.08, 11, -ry * 0.9);
+        c.fill();
+        c.stroke();
+        c.restore();
+      }
+
+      function drawCatEarOn(c, x, y, side, angleOffset) {
+        c.save();
+        c.translate(x, y);
+        c.rotate(side * 0.38 + angleOffset);
+        c.fillStyle = '#F2B880';
+        c.strokeStyle = '#6E5048';
+        c.lineWidth = 2.6;
+        c.lineJoin = 'round';
+        c.beginPath();
+        c.moveTo(-24, 14);
+        c.bezierCurveTo(-22, -22, -6, -42, 0, -42);
+        c.bezierCurveTo(6, -42, 22, -22, 24, 14);
+        c.closePath();
+        c.fill();
+        c.stroke();
+
+        c.fillStyle = '#F9B4BD';
+        c.beginPath();
+        c.moveTo(-13, 12);
+        c.bezierCurveTo(-11, -12, -3, -27, 0, -27);
+        c.bezierCurveTo(3, -27, 11, -12, 13, 12);
+        c.closePath();
+        c.fill();
+
+        c.fillStyle = '#FFF5EA';
+        c.beginPath();
+        c.ellipse(0, 11, 14, 6, 0, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+      }
+
+      function drawExpressiveEyeOn(c, x, y, lookX, lookY, state, blinking) {
+        c.save();
+        c.translate(x, y);
+        if (state === 'petHead' || state === 'chinScratch') {
+          c.strokeStyle = '#593D3B';
+          c.lineWidth = 3.4;
+          c.lineCap = 'round';
+          c.beginPath();
+          c.arc(0, 4, 11, Math.PI * 1.15, Math.PI * 1.85);
+          c.stroke();
+          c.restore();
+          return;
+        }
+        if (blinking) {
+          c.strokeStyle = '#593D3B';
+          c.lineWidth = 3.2;
+          c.lineCap = 'round';
+          c.beginPath();
+          c.moveTo(-11, 1);
+          c.quadraticCurveTo(0, 5, 11, 1);
+          c.stroke();
+          c.restore();
+          return;
+        }
+        c.beginPath();
+        c.ellipse(0, 0, 12.5, 13.5, 0, 0, Math.PI * 2);
+        c.fillStyle = '#4A312F';
+        c.fill();
+
+        const irisX = lookX * 3.2;
+        const irisY = lookY * 2.6;
+        const irisGrad = c.createRadialGradient(irisX, irisY + 4, 2, irisX, irisY, 11);
+        irisGrad.addColorStop(0, '#F5B851');
+        irisGrad.addColorStop(0.55, '#9E6240');
+        irisGrad.addColorStop(1, '#3D2523');
+        c.fillStyle = irisGrad;
+        c.beginPath();
+        c.ellipse(irisX * 0.5, irisY * 0.5, 10.5, 11.5, 0, 0, Math.PI * 2);
+        c.fill();
+
+        const pupilW = state === 'playToy' || state === 'eatFish' ? 7.5 : 5.8;
+        c.fillStyle = '#261515';
+        c.beginPath();
+        c.ellipse(irisX, irisY, pupilW, 8.2, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = '#FFFFFF';
+        c.beginPath();
+        c.arc(irisX - 3.8, irisY - 4.2, 3.6, 0, Math.PI * 2);
+        c.arc(irisX + 3.8, irisY + 3.5, 1.8, 0, Math.PI * 2);
+        c.fill();
+
+        c.strokeStyle = '#4A312F';
+        c.lineWidth = 2.8;
+        c.lineCap = 'round';
+        c.beginPath();
+        c.arc(0, 1, 13, Math.PI * 1.12, Math.PI * 1.88);
+        c.stroke();
+        c.restore();
+      }
+
+      function drawPawWithBeansOn(c, x, y, rot, showBeans) {
+        c.save();
+        c.translate(x, y);
+        c.rotate(rot);
+        c.fillStyle = '#FFF8EE';
+        c.strokeStyle = '#6E5048';
+        c.lineWidth = 2.5;
+        c.beginPath();
+        c.ellipse(0, 0, 16, 19, 0, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+        if (showBeans) {
+          c.fillStyle = '#F7A1B0';
+          c.beginPath();
+          c.ellipse(0, 3, 6.2, 5, 0, 0, Math.PI * 2);
+          c.fill();
+          [[-6.5, -5], [0, -7.5], [6.5, -5]].forEach(([bx, by]) => {
+            c.beginPath();
+            c.arc(bx, by, 2.7, 0, Math.PI * 2);
+            c.fill();
+          });
+        } else {
+          c.strokeStyle = '#6E5048';
+          c.lineWidth = 1.8;
+          [-4.5, 4.5].forEach((tx) => {
+            c.beginPath();
+            c.moveTo(tx, 9);
+            c.lineTo(tx, 16);
+            c.stroke();
+          });
+        }
+        c.restore();
+      }
+
+      function animateCat() {
+        const r = catStage.getBoundingClientRect();
+        const w = r.width || 440;
+        const h = r.height || 320;
+        ctx.clearRect(0, 0, w, h);
+
+        const dt = 0.016;
+        t += dt;
+
+        if (catState !== 'idle') {
+          stateTimer -= dt;
+          if (stateTimer <= 0) catState = 'idle';
+        }
+        if (fishSnackTimer > 0) fishSnackTimer -= dt;
+        if (toyWandTimer > 0) toyWandTimer -= dt;
+
+        blinkTimer -= dt;
+        if (blinkTimer <= 0) {
+          isBlinking = !isBlinking;
+          blinkTimer = isBlinking ? 0.11 : 2.5 + Math.random() * 2.4;
+        }
+
+        let targetX = pointer.active ? pointer.x * 16 : Math.sin(t * 1.1) * 4;
+        let targetY = pointer.active ? pointer.y * 10 : Math.cos(t * 1.5) * 2;
+        let targetTilt = pointer.active ? pointer.x * 0.08 : Math.sin(t * 1.2) * 0.03;
+
+        if (catState === 'playToy') {
+          targetX = Math.sin(t * 6.5) * 24;
+          targetY = -10 + Math.cos(t * 6.5) * 8;
+          targetTilt = Math.sin(t * 6.5) * 0.14;
+        } else if (catState === 'chinScratch') {
+          targetY = -14;
+          targetTilt = Math.sin(t * 5) * 0.11;
+        } else if (catState === 'petHead') {
+          targetY = 6;
+          targetTilt = Math.sin(t * 7) * 0.09;
+        }
+
+        const k = 0.14;
+        const damp = 0.78;
+        spring.vHeadX = (spring.vHeadX + (targetX - spring.headX) * k) * damp;
+        spring.vHeadY = (spring.vHeadY + (targetY - spring.headY) * k) * damp;
+        spring.headX += spring.vHeadX;
+        spring.headY += spring.vHeadY;
+
+        spring.vTilt = (spring.vTilt + (targetTilt - spring.tilt) * 0.12) * 0.8;
+        spring.tilt += spring.vTilt;
+
+        const targetSquash = catState === 'petHead' ? 0.94 : 1 + Math.sin(t * 2.6) * 0.02;
+        spring.vSquash = (spring.vSquash + (targetSquash - spring.squash) * 0.18) * 0.75;
+        spring.squash += spring.vSquash;
+
+        const targetEarL = catState === 'petHead' ? -0.22 : Math.sin(t * 2.3) * 0.04;
+        const targetEarR = catState === 'petHead' ? 0.22 : -Math.sin(t * 2.3 + 0.8) * 0.04;
+        spring.vEarL = (spring.vEarL + (targetEarL - spring.earL) * 0.16) * 0.76;
+        spring.vEarR = (spring.vEarR + (targetEarR - spring.earR) * 0.16) * 0.76;
+        spring.earL += spring.vEarL;
+        spring.earR += spring.vEarR;
+
+        const cx = w / 2;
+        const cy = h * 0.62;
+
+        ctx.fillStyle = 'rgba(190, 145, 135, 0.22)';
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + 78, 78, 16, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const tailSpeed = catState === 'idle' ? 2.8 : 7.0;
+        const tailSwing = Math.sin(t * tailSpeed) * 20;
+        ctx.save();
+        ctx.translate(cx + 36, cy + 52);
+        ctx.strokeStyle = '#6E5048';
+        ctx.lineWidth = 22;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(42, -5, 58 + tailSwing, -38, 42 + tailSwing, -68);
+        ctx.stroke();
+        ctx.strokeStyle = '#F2B880';
+        ctx.lineWidth = 17;
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(cx, cy + 32);
+        ctx.scale(2 - spring.squash, spring.squash);
+        ctx.fillStyle = '#FCEEE0';
+        ctx.strokeStyle = '#6E5048';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 56, 50, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.ellipse(0, 4, 34, 34, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = '#F43F5E';
+        ctx.lineWidth = 7;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(0, -34, 38, 0.22 * Math.PI, 0.78 * Math.PI);
+        ctx.stroke();
+
+        ctx.fillStyle = '#FBBF24';
+        ctx.strokeStyle = '#6E5048';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, -21, 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        const hx = cx + spring.headX;
+        const hy = cy - 38 + spring.headY;
+
+        ctx.save();
+        ctx.translate(hx, hy);
+        ctx.rotate(spring.tilt);
+
+        drawCatEarOn(ctx, -42, -32, -1, spring.earL);
+        drawCatEarOn(ctx, 42, -32, 1, spring.earR);
+        drawFluffyHeadOn(ctx, 0, 0, 66, 54);
+
+        ctx.save();
+        ctx.translate(18, -52);
+        ctx.rotate(0.18);
+        ctx.fillStyle = '#FB7185';
+        ctx.strokeStyle = '#6E5048';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(-16, 4);
+        ctx.lineTo(0, -30);
+        ctx.lineTo(16, 4);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#FDE047';
+        ctx.beginPath();
+        ctx.arc(0, -32, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        const fx = spring.headX * 0.35;
+        const fy = spring.headY * 0.3 + 4;
+        const lookX = Math.max(-1, Math.min(1, spring.headX / 16));
+        const lookY = Math.max(-1, Math.min(1, spring.headY / 10));
+
+        ctx.fillStyle = 'rgba(251, 113, 133, 0.38)';
+        ctx.beginPath();
+        ctx.ellipse(fx - 36, fy + 11, 12, 7, 0, 0, Math.PI * 2);
+        ctx.ellipse(fx + 36, fy + 11, 12, 7, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        drawExpressiveEyeOn(ctx, fx - 23, fy - 1, lookX, lookY, catState, isBlinking);
+        drawExpressiveEyeOn(ctx, fx + 23, fy - 1, lookX, lookY, catState, isBlinking);
+
+        ctx.fillStyle = '#F472B6';
+        ctx.beginPath();
+        ctx.moveTo(fx - 5, fy + 7);
+        ctx.quadraticCurveTo(fx, fy + 5, fx + 5, fy + 7);
+        ctx.quadraticCurveTo(fx, fy + 13, fx - 5, fy + 7);
+        ctx.fill();
+
+        ctx.strokeStyle = '#593D3B';
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = 'round';
+        if (catState === 'eatFish' || catState === 'chinScratch') {
+          ctx.fillStyle = '#FB7185';
+          ctx.beginPath();
+          ctx.moveTo(fx - 8, fy + 13);
+          ctx.quadraticCurveTo(fx, fy + 24, fx + 8, fy + 13);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.arc(fx - 5, fy + 12.5, 5, 0.08 * Math.PI, 0.92 * Math.PI);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(fx + 5, fy + 12.5, 5, 0.08 * Math.PI, 0.92 * Math.PI);
+          ctx.stroke();
+        }
+
+        ctx.strokeStyle = '#8C6D62';
+        ctx.lineWidth = 1.8;
+        [-1, 1].forEach((s) => {
+          ctx.beginPath();
+          ctx.moveTo(fx + s * 46, fy + 5);
+          ctx.quadraticCurveTo(fx + s * 62, fy + 2, fx + s * 74, fy + 5);
+          ctx.moveTo(fx + s * 45, fy + 12);
+          ctx.quadraticCurveTo(fx + s * 60, fy + 12, fx + s * 72, fy + 16);
+          ctx.stroke();
+        });
+        ctx.restore();
+
+        if (catState === 'playToy') {
+          const swing = Math.sin(t * 9) * 14;
+          drawPawWithBeansOn(ctx, cx - 36, cy - 8 + swing, -0.35, true);
+          drawPawWithBeansOn(ctx, cx + 36, cy - 8 - swing, 0.35, true);
+        } else if (catState === 'eatFish') {
+          drawPawWithBeansOn(ctx, cx - 22, cy + 4, 0.25, true);
+          drawPawWithBeansOn(ctx, cx + 22, cy + 4, -0.25, true);
+        } else if (catState === 'chinScratch') {
+          drawPawWithBeansOn(ctx, cx - 34, cy + 18, -0.2, true);
+          drawPawWithBeansOn(ctx, cx + 34, cy + 38, 0.1, false);
+        } else {
+          drawPawWithBeansOn(ctx, cx - 32, cy + 42, 0.08, false);
+          drawPawWithBeansOn(ctx, cx + 32, cy + 42, -0.08, false);
+        }
+
+        if (fishSnackTimer > 0) {
+          ctx.save();
+          ctx.translate(cx, cy - 12 + Math.sin(t * 12) * 3);
+          ctx.font = '28px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('🐟', 0, 0);
+          ctx.restore();
+        }
+        if (toyWandTimer > 0) {
+          const tx = cx + Math.sin(t * 6.5) * 48;
+          const ty = cy - 82 + Math.cos(t * 6.5) * 12;
+          ctx.save();
+          ctx.strokeStyle = '#D97706';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(cx, 0);
+          ctx.quadraticCurveTo(tx, ty - 30, tx, ty);
+          ctx.stroke();
+          ctx.font = '26px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('⭐', tx, ty + 8);
+          ctx.restore();
+        }
+
+        requestAnimationFrame(animateCat);
+      }
+
+      // =========================================================
+      // 5. POLAROID GALLERY WITH 3 UPLOADED USER PHOTOS
+      // =========================================================
+      const photosState = [
+        {
+          src: 'assets/photos/photo1.jpg',
+          emoji: '🌸',
+          caption: 'Góc cận cảnh xinh xắn làm em nhìn mãi không chán 🌸'
+        },
+        {
+          src: 'assets/photos/photo2.jpg',
+          emoji: '🐾',
+          caption: 'Biểu cảm phồng má đáng yêu hết nấc ở tuổi 20 🐾'
+        },
+        {
+          src: 'assets/photos/photo3.jpg',
+          emoji: '✨',
+          caption: 'Lúc nào chị cũng rạng rỡ và cuốn hút theo cách rất riêng ✨'
+        }
+      ];
+      const grid = document.getElementById('polaroid-grid');
+      const modal = document.getElementById('photo-modal');
+      const modalImg = document.getElementById('modal-img');
+      const modalCaption = document.getElementById('modal-caption');
+
+      function renderGallery() {
+        grid.innerHTML = '';
+        photosState.forEach((p, idx) => {
+          const tilts = ['-rotate-1', 'rotate-1', '-rotate-1'];
+          const card = document.createElement('div');
+          card.className = `bg-[var(--background)] border border-[var(--border)] rounded-2xl p-2.5 pb-3.5 shadow-md cursor-pointer hover:rotate-0 hover:-translate-y-1.5 transition duration-200 ${tilts[idx % tilts.length]}`;
+          const thumb = document.createElement('div');
+          thumb.className = 'w-full aspect-[3/4] rounded-xl overflow-hidden bg-rose-500/10 flex items-center justify-center';
+          const img = document.createElement('img');
+          img.src = p.src;
+          img.alt = p.caption;
+          img.className = 'w-full h-full object-cover';
+          thumb.appendChild(img);
+          const cap = document.createElement('p');
+          cap.className = 'mt-2.5 text-center text-xs font-semibold leading-snug px-1';
+          cap.textContent = p.caption;
+          card.appendChild(thumb);
+          card.appendChild(cap);
+          card.addEventListener('click', () => {
+            modalImg.src = p.src;
+            modalCaption.textContent = p.caption;
+            modal.classList.remove('hidden');
+          });
+          grid.appendChild(card);
+        });
+      }
+      renderGallery();
+      document.getElementById('modal-close').addEventListener('click', () => modal.classList.add('hidden'));
+      document.getElementById('modal-backdrop').addEventListener('click', () => modal.classList.add('hidden'));
+
+      // =========================================================
+      // 6. REALISTIC 3D BIRTHDAY CAKE CANVAS + SURROUNDING DECOR
+      // =========================================================
+      const cakeWrap = document.getElementById('cake-stage-wrap');
+      const cakeCanvas = document.getElementById('cake-3d-canvas');
+      const cakeCtx = cakeCanvas.getContext('2d');
+      let cakeTime = 0;
+      let cakeTiltX = 0;
+      let cakeTargetTiltX = 0;
+      let candlesLit = true;
+      let smokeParticles = [];
+
+      function resizeCake3D() {
+        const r = cakeWrap.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cakeCanvas.width = (r.width || 440) * dpr;
+        cakeCanvas.height = (r.height || 320) * dpr;
+        cakeCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      cakeWrap.addEventListener('pointermove', (e) => {
+        const r = cakeWrap.getBoundingClientRect();
+        if (r.width > 0) {
+          cakeTargetTiltX = ((e.clientX - r.left) / r.width - 0.5) * 18;
+        }
+      });
+      cakeWrap.addEventListener('pointerleave', () => {
+        cakeTargetTiltX = 0;
+      });
+
+      function draw3DCylinder(c, cx, topY, rx, ry, height, sideGradStops, topColor, rimColor) {
+        // Side wall
+        const sideGrad = c.createLinearGradient(cx - rx, topY, cx + rx, topY);
+        sideGradStops.forEach(([stop, col]) => sideGrad.addColorStop(stop, col));
+        c.fillStyle = sideGrad;
+        c.beginPath();
+        c.moveTo(cx - rx, topY);
+        c.lineTo(cx - rx, topY + height);
+        c.ellipse(cx, topY + height, rx, ry, 0, Math.PI, 0, true);
+        c.lineTo(cx + rx, topY);
+        c.ellipse(cx, topY, rx, ry, 0, 0, Math.PI, false);
+        c.closePath();
+        c.fill();
+
+        // Top elliptical surface
+        const topGrad = c.createRadialGradient(cx - rx * 0.25, topY - ry * 0.2, 4, cx, topY, rx);
+        topGrad.addColorStop(0, '#FFFFFF');
+        topGrad.addColorStop(0.35, topColor);
+        topGrad.addColorStop(1, rimColor);
+        c.fillStyle = topGrad;
+        c.beginPath();
+        c.ellipse(cx, topY, rx, ry, 0, 0, Math.PI * 2);
+        c.fill();
+      }
+
+      function draw3DStrawberry(c, x, y, scale = 1) {
+        c.save();
+        c.translate(x, y);
+        c.scale(scale, scale);
+
+        // Soft contact shadow
+        c.fillStyle = 'rgba(120, 20, 40, 0.28)';
+        c.beginPath();
+        c.ellipse(0, 8, 9, 3.5, 0, 0, Math.PI * 2);
+        c.fill();
+
+        // Berry 3D body
+        const bg = c.createRadialGradient(-3, -3, 1.5, 0, 0, 11);
+        bg.addColorStop(0, '#FF758F');
+        bg.addColorStop(0.45, '#E11D48');
+        bg.addColorStop(1, '#881337');
+        c.fillStyle = bg;
+        c.beginPath();
+        c.moveTo(0, -9);
+        c.bezierCurveTo(9, -9, 10, 2, 0, 9);
+        c.bezierCurveTo(-10, 2, -9, -9, 0, -9);
+        c.closePath();
+        c.fill();
+
+        // Tiny gold achenes (seeds) & glossy highlight
+        c.fillStyle = '#FDE68A';
+        [[-3, -2], [2, -3], [0, 2], [-4, 3], [4, 2]].forEach(([sx, sy]) => {
+          c.beginPath();
+          c.ellipse(sx, sy, 0.8, 1.2, 0.2, 0, Math.PI * 2);
+          c.fill();
+        });
+        c.fillStyle = 'rgba(255,255,255,0.55)';
+        c.beginPath();
+        c.ellipse(-3.2, -4, 1.8, 3.2, -0.35, 0, Math.PI * 2);
+        c.fill();
+
+        // Green crown leaves
+        c.fillStyle = '#16A34A';
+        [-1, 0, 1].forEach((dir) => {
+          c.beginPath();
+          c.ellipse(dir * 3.5, -8.5, 3.5, 1.6, dir * 0.4, 0, Math.PI * 2);
+          c.fill();
+        });
+        c.restore();
+      }
+
+      function drawCreamRosette(c, x, y, r) {
+        const g = c.createRadialGradient(x - r * 0.3, y - r * 0.3, 1, x, y, r);
+        g.addColorStop(0, '#FFFFFF');
+        g.addColorStop(0.65, '#FFF5F7');
+        g.addColorStop(1, '#FBCFE8');
+        c.fillStyle = g;
+        c.beginPath();
+        c.arc(x, y, r, 0, Math.PI * 2);
+        c.fill();
+      }
+
+      function renderCake3D() {
+        const r = cakeWrap.getBoundingClientRect();
+        const w = r.width || 440;
+        const h = r.height || 320;
+        cakeCtx.clearRect(0, 0, w, h);
+
+        cakeTime += 0.02;
+        cakeTiltX += (cakeTargetTiltX - cakeTiltX) * 0.1;
+
+        const cx = w / 2 + cakeTiltX * 0.4;
+        const baseY = h * 0.78;
+
+        // 1. SURROUNDING PARTY ATMOSPHERE: Warm Table Surface + Fairy Lights + Mini Gifts
+        const tableGrad = cakeCtx.createRadialGradient(cx, baseY + 10, 20, cx, baseY + 25, w * 0.65);
+        tableGrad.addColorStop(0, 'rgba(255, 228, 230, 0.45)');
+        tableGrad.addColorStop(0.6, 'rgba(244, 114, 182, 0.12)');
+        tableGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        cakeCtx.fillStyle = tableGrad;
+        cakeCtx.beginPath();
+        cakeCtx.ellipse(cx, baseY + 12, w * 0.46, 42, 0, 0, Math.PI * 2);
+        cakeCtx.fill();
+
+        // Top Warm Fairy String Lights Garland
+        cakeCtx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
+        cakeCtx.lineWidth = 1.5;
+        cakeCtx.beginPath();
+        cakeCtx.moveTo(0, 14);
+        cakeCtx.quadraticCurveTo(w * 0.25, 42, w * 0.5, 18);
+        cakeCtx.quadraticCurveTo(w * 0.75, 42, w, 14);
+        cakeCtx.stroke();
+
+        for (let i = 1; i <= 7; i++) {
+          const lx = (w / 8) * i;
+          const ly = 18 + Math.sin((i / 7) * Math.PI * 2) * 10 + (i % 2) * 6;
+          const pulse = 0.65 + Math.sin(cakeTime * 2.5 + i) * 0.35;
+          const bulbG = cakeCtx.createRadialGradient(lx, ly, 1, lx, ly, 14);
+          bulbG.addColorStop(0, `rgba(255, 251, 235, ${pulse})`);
+          bulbG.addColorStop(0.4, `rgba(251, 191, 36, ${pulse * 0.6})`);
+          bulbG.addColorStop(1, 'rgba(251, 191, 36, 0)');
+          cakeCtx.fillStyle = bulbG;
+          cakeCtx.beginPath();
+          cakeCtx.arc(lx, ly, 14, 0, Math.PI * 2);
+          cakeCtx.fill();
+        }
+
+        // Background Mini 3D Gift Boxes & Rose Petals on Table
+        [[-138, baseY - 8, '#FB7185', '#FDE047'], [142, baseY - 4, '#C084FC', '#FBCFE8']].forEach(([gx, gy, boxCol, ribCol]) => {
+          cakeCtx.save();
+          cakeCtx.translate(cx + gx - cakeTiltX * 0.3, gy);
+          cakeCtx.fillStyle = 'rgba(0,0,0,0.18)';
+          cakeCtx.beginPath();
+          cakeCtx.ellipse(0, 16, 20, 6, 0, 0, Math.PI * 2);
+          cakeCtx.fill();
+          cakeCtx.fillStyle = boxCol;
+          cakeCtx.fillRect(-14, -6, 28, 20);
+          cakeCtx.fillStyle = ribCol;
+          cakeCtx.fillRect(-3, -6, 6, 20);
+          cakeCtx.fillRect(-14, 2, 28, 4);
+          cakeCtx.restore();
+        });
+
+        // 2. 3D PORCELAIN PEDESTAL CAKE STAND
+        // Stand base shadow
+        cakeCtx.fillStyle = 'rgba(88, 28, 45, 0.28)';
+        cakeCtx.beginPath();
+        cakeCtx.ellipse(cx, baseY + 26, 70, 15, 0, 0, Math.PI * 2);
+        cakeCtx.fill();
+
+        // Pedestal pillar
+        draw3DCylinder(
+          cakeCtx, cx, baseY - 2, 34, 9, 24,
+          [[0, '#E2E8F0'], [0.35, '#FFFFFF'], [0.7, '#CBD5E1'], [1, '#94A3B8']],
+          '#F8FAFC', '#CBD5E1'
+        );
+
+        // Cake Plate Rim (Wide 3D ellipse with gold trim)
+        draw3DCylinder(
+          cakeCtx, cx, baseY - 10, 128, 32, 8,
+          [[0, '#FDE68A'], [0.3, '#FEF9C3'], [0.6, '#F59E0B'], [1, '#B45309']],
+          '#FFFFFF', '#F1F5F9'
+        );
+
+        // Contact shadow of Bottom Cake Tier on Plate
+        cakeCtx.fillStyle = 'rgba(136, 19, 55, 0.25)';
+        cakeCtx.beginPath();
+        cakeCtx.ellipse(cx, baseY - 10, 102, 25, 0, 0, Math.PI * 2);
+        cakeCtx.fill();
+
+        // 3. BOTTOM CAKE TIER (3D Strawberry Sponge Cylinder)
+        const botTopY = baseY - 72;
+        const botRx = 96;
+        const botRy = 23;
+        const botH = 62;
+
+        draw3DCylinder(
+          cakeCtx, cx, botTopY, botRx, botRy, botH,
+          [[0, '#F472B6'], [0.28, '#FCE7F3'], [0.65, '#FB7185'], [1, '#BE123C']],
+          '#FFF1F2', '#FFE4E6'
+        );
+
+        // Rich Ruby Strawberry Glaze on Bottom Tier Top + 3D Drips around Front Wall
+        const glazeGrad = cakeCtx.createLinearGradient(cx - botRx, botTopY, cx + botRx, botTopY);
+        glazeGrad.addColorStop(0, '#E11D48');
+        glazeGrad.addColorStop(0.35, '#FB7185');
+        glazeGrad.addColorStop(0.75, '#E11D48');
+        glazeGrad.addColorStop(1, '#9F1239');
+        cakeCtx.fillStyle = glazeGrad;
+        cakeCtx.beginPath();
+        cakeCtx.ellipse(cx, botTopY, botRx - 1, botRy - 1, 0, 0, Math.PI * 2);
+        cakeCtx.fill();
+
+        // 11 Volumetric Glaze Drips along the front half of the cylinder
+        const dripHeights = [18, 28, 15, 34, 20, 38, 22, 31, 17, 27, 16];
+        for (let i = 0; i < 11; i++) {
+          const angle = 0.08 * Math.PI + (i / 10) * 0.84 * Math.PI;
+          const dx = cx + Math.cos(angle) * (botRx - 2);
+          const dy = botTopY + Math.sin(angle) * (botRy - 1);
+          const dh = dripHeights[i];
+          cakeCtx.fillStyle = i < 4 ? '#FB7185' : i < 8 ? '#E11D48' : '#9F1239';
+          cakeCtx.beginPath();
+          cakeCtx.roundRect(dx - 5, dy - 2, 10, dh, 5);
+          cakeCtx.fill();
+          // Glossy white specular drop on drip tip
+          cakeCtx.fillStyle = 'rgba(255,255,255,0.65)';
+          cakeCtx.beginPath();
+          cakeCtx.arc(dx - 1.5, dy + dh - 5, 1.6, 0, Math.PI * 2);
+          cakeCtx.fill();
+        }
+
+        // Bottom rim piped whipped cream rosettes (front curve)
+        for (let i = 0; i <= 12; i++) {
+          const angle = (i / 12) * Math.PI;
+          const rx = cx + Math.cos(angle) * (botRx + 2);
+          const ry = baseY - 10 + Math.sin(angle) * (botRy + 1);
+          drawCreamRosette(cakeCtx, rx, ry, 7.5);
+        }
+
+        // Decorative gold sugar pearls on bottom tier wall
+        cakeCtx.fillStyle = '#FDE047';
+        for (let i = 1; i <= 7; i++) {
+          const angle = (i / 8) * Math.PI;
+          const px = cx + Math.cos(angle) * (botRx - 1);
+          const py = botTopY + 34 + Math.sin(angle) * (botRy - 2);
+          cakeCtx.beginPath();
+          cakeCtx.arc(px, py, 2.5, 0, Math.PI * 2);
+          cakeCtx.fill();
+        }
+
+        // 4. TOP CAKE TIER (3D Vanilla Cream Cylinder)
+        const topTierBaseY = botTopY;
+        const topTierTopY = botTopY - 52;
+        const topRx = 64;
+        const topRy = 15;
+        const topH = 52;
+
+        // Ambient occlusion shadow on bottom tier
+        cakeCtx.fillStyle = 'rgba(136, 19, 55, 0.32)';
+        cakeCtx.beginPath();
+        cakeCtx.ellipse(cx, topTierBaseY + 2, topRx + 5, topRy + 3, 0, 0, Math.PI * 2);
+        cakeCtx.fill();
+
+        draw3DCylinder(
+          cakeCtx, cx, topTierTopY, topRx, topRy, topH,
+          [[0, '#FDE68A'], [0.28, '#FFFBEB'], [0.68, '#FEF3C7'], [1, '#F59E0B']],
+          '#FFFFFF', '#FEF3C7'
+        );
+
+        // Strawberry jam filling stripe around middle of top tier
+        cakeCtx.strokeStyle = '#FB7185';
+        cakeCtx.lineWidth = 4;
+        cakeCtx.beginPath();
+        cakeCtx.ellipse(cx, topTierTopY + 27, topRx, topRy, 0, 0.03 * Math.PI, 0.97 * Math.PI);
+        cakeCtx.stroke();
+
+        // White chocolate ganache drips on top tier
+        const topDrips = [14, 22, 12, 25, 16, 24, 15, 20, 13];
+        for (let i = 0; i < 9; i++) {
+          const angle = 0.08 * Math.PI + (i / 8) * 0.84 * Math.PI;
+          const dx = cx + Math.cos(angle) * (topRx - 1);
+          const dy = topTierTopY + Math.sin(angle) * (topRy - 1);
+          const dh = topDrips[i];
+          cakeCtx.fillStyle = '#FFFFFF';
+          cakeCtx.beginPath();
+          cakeCtx.roundRect(dx - 4.5, dy - 2, 9, dh, 4.5);
+          cakeCtx.fill();
+        }
+
+        // Piped cream rosettes at seam between top and bottom tier
+        for (let i = 0; i <= 9; i++) {
+          const angle = (i / 9) * Math.PI;
+          const rx = cx + Math.cos(angle) * (topRx + 2);
+          const ry = topTierBaseY + Math.sin(angle) * (topRy + 1);
+          drawCreamRosette(cakeCtx, rx, ry, 6.2);
+        }
+
+        // Crown of 3D Strawberries & Cream Rosettes on Top Tier Rim
+        for (let i = 0; i < 8; i++) {
+          const angle = (i / 8) * Math.PI * 2;
+          const sx = cx + Math.cos(angle) * (topRx - 12);
+          const sy = topTierTopY + Math.sin(angle) * (topRy - 4);
+          if (i % 2 === 0) {
+            drawCreamRosette(cakeCtx, sx, sy, 6.5);
+          } else {
+            draw3DStrawberry(cakeCtx, sx, sy - 3, 0.88);
+          }
+        }
+
+        // 5. 3D WAX NUMBER CANDLES ("2" and "0") + REALISTIC MULTI-LAYER FLAMES
+        const candlePositions = [
+          { x: cx - 18, y: topTierTopY - 2, digit: '2' },
+          { x: cx + 18, y: topTierTopY - 2, digit: '0' }
+        ];
+
+        candlePositions.forEach((cp, idx) => {
+          // Candle base cream rosette
+          drawCreamRosette(cakeCtx, cp.x, cp.y + 2, 7.5);
+
+          // 3D Cylindrical Wax Pillar with Number Badge
+          const cGrad = cakeCtx.createLinearGradient(cp.x - 11, cp.y - 42, cp.x + 11, cp.y);
+          cGrad.addColorStop(0, '#FB7185');
+          cGrad.addColorStop(0.4, '#FFF1F2');
+          cGrad.addColorStop(1, '#BE123C');
+          cakeCtx.fillStyle = cGrad;
+          cakeCtx.strokeStyle = '#FFFFFF';
+          cakeCtx.lineWidth = 2;
+          cakeCtx.beginPath();
+          cakeCtx.roundRect(cp.x - 12, cp.y - 40, 24, 40, 7);
+          cakeCtx.fill();
+          cakeCtx.stroke();
+
+          // Warm subsurface wax glow at top of candle when lit
+          if (candlesLit) {
+            const waxGlow = cakeCtx.createRadialGradient(cp.x, cp.y - 38, 2, cp.x, cp.y - 32, 16);
+            waxGlow.addColorStop(0, 'rgba(254, 240, 138, 0.85)');
+            waxGlow.addColorStop(1, 'rgba(254, 240, 138, 0)');
+            cakeCtx.fillStyle = waxGlow;
+            cakeCtx.beginPath();
+            cakeCtx.arc(cp.x, cp.y - 34, 14, 0, Math.PI * 2);
+            cakeCtx.fill();
+          }
+
+          // Number "2" and "0" in gold-embossed typography
+          cakeCtx.fillStyle = '#881337';
+          cakeCtx.font = '900 19px sans-serif';
+          cakeCtx.textAlign = 'center';
+          cakeCtx.fillText(cp.digit, cp.x, cp.y - 12);
+          cakeCtx.fillStyle = '#FFFFFF';
+          cakeCtx.fillText(cp.digit, cp.x - 0.8, cp.y - 13);
+
+          // Wick
+          cakeCtx.strokeStyle = '#292524';
+          cakeCtx.lineWidth = 2.2;
+          cakeCtx.beginPath();
+          cakeCtx.moveTo(cp.x, cp.y - 40);
+          cakeCtx.lineTo(cp.x, cp.y - 47);
+          cakeCtx.stroke();
+
+          if (candlesLit) {
+            const sway = Math.sin(cakeTime * 6 + idx * 1.7) * 2.4;
+            const stretch = 1 + Math.cos(cakeTime * 8 + idx) * 0.08;
+            const fx = cp.x + sway;
+            const fy = cp.y - 56;
+
+            // Outer big warm halo
+            const halo = cakeCtx.createRadialGradient(fx, fy, 2, fx, fy, 46);
+            halo.addColorStop(0, 'rgba(251, 191, 36, 0.55)');
+            halo.addColorStop(0.5, 'rgba(244, 63, 94, 0.18)');
+            halo.addColorStop(1, 'rgba(251, 191, 36, 0)');
+            cakeCtx.fillStyle = halo;
+            cakeCtx.beginPath();
+            cakeCtx.arc(fx, fy, 46, 0, Math.PI * 2);
+            cakeCtx.fill();
+
+            // Tear-drop outer flame (orange-gold)
+            cakeCtx.save();
+            cakeCtx.translate(cp.x, cp.y - 46);
+            cakeCtx.scale(1, stretch);
+            const fg = cakeCtx.createLinearGradient(0, 0, 0, -24);
+            fg.addColorStop(0, '#38BDF8');
+            fg.addColorStop(0.2, '#F97316');
+            fg.addColorStop(0.65, '#FACC15');
+            fg.addColorStop(1, '#FEF08A');
+            cakeCtx.fillStyle = fg;
+            cakeCtx.beginPath();
+            cakeCtx.moveTo(0, 0);
+            cakeCtx.bezierCurveTo(-9, -6, -7 + sway, -18, sway, -25);
+            cakeCtx.bezierCurveTo(7 + sway, -18, 9, -6, 0, 0);
+            cakeCtx.fill();
+
+            // Inner bright white core
+            cakeCtx.fillStyle = '#FFFFFF';
+            cakeCtx.beginPath();
+            cakeCtx.ellipse(sway * 0.4, -7, 3, 6, 0, 0, Math.PI * 2);
+            cakeCtx.fill();
+            cakeCtx.restore();
+          }
+        });
+
+        // Smoke particles after blowing out
+        smokeParticles.forEach((sp) => {
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.r += 0.35;
+          sp.alpha -= 0.016;
+          cakeCtx.save();
+          cakeCtx.globalAlpha = Math.max(0, sp.alpha);
+          cakeCtx.fillStyle = '#CBD5E1';
+          cakeCtx.beginPath();
+          cakeCtx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+          cakeCtx.fill();
+          cakeCtx.restore();
+        });
+        smokeParticles = smokeParticles.filter((sp) => sp.alpha > 0);
+
+        requestAnimationFrame(renderCake3D);
+      }
+
+      // =========================================================
+      // 7. 15s COUNTDOWN -> BLOW OUT -> BLACKOUT PLOT TWIST -> RESCUE -> SHIN BOWL
+      // =========================================================
+      const btnStartWish = document.getElementById('btn-start-wish');
+      const btnBlowNow = document.getElementById('btn-blow-now');
+      const wishProgressWrap = document.getElementById('wish-progress-wrap');
+      const wishProgressBar = document.getElementById('wish-progress-bar');
+      const wishTimerText = document.getElementById('wish-timer-text');
+      const wishGuide = document.getElementById('wish-guide');
+      const countdownBadge = document.getElementById('countdown-badge');
+      const countdownSec = document.getElementById('countdown-sec');
+      const wishDimOverlay = document.getElementById('wish-dim-overlay');
+
+      const cakeNormalView = document.getElementById('cake-normal-view');
+      const blackoutRescueView = document.getElementById('blackout-rescue-view');
+      const shinGiftView = document.getElementById('shin-gift-view');
+      const appBody = document.getElementById('app-body');
+
+      let wishInterval = null;
+      let canBlow = false;
+
+      btnStartWish.addEventListener('click', () => {
+        btnStartWish.classList.add('hidden');
+        wishProgressWrap.classList.remove('hidden');
+        countdownBadge.classList.remove('hidden');
+        wishDimOverlay.classList.replace('opacity-0', 'opacity-100');
+
+        let remaining = 15;
+        countdownSec.textContent = remaining;
+        wishProgressBar.style.width = '0%';
+
+        const prompts = {
+          15: 'Chị nhắm mắt nhẹ hoặc nhìn vào ánh nến 3D ấm áp này nhé...',
+          11: 'Nghĩ về một điều chị mong muốn nhất khi bước sang tuổi 20...',
+          7: 'Cầu chúc cho những dự định sắp tới của chị đều thuận buồm xuôi gió...',
+          3: 'Giữ chặt điều ước đó trong tim nhé, sắp đến lúc thổi nến rồi...'
+        };
+        wishGuide.textContent = prompts[15];
+
+        clearInterval(wishInterval);
+        wishInterval = setInterval(() => {
+          remaining -= 1;
+          countdownSec.textContent = Math.max(0, remaining);
+          const pct = Math.min(100, ((15 - remaining) / 15) * 100);
+          wishProgressBar.style.width = `${pct}%`;
+          wishTimerText.textContent = remaining > 0
+            ? `Đang ước nguyện... còn ${remaining} giây`
+            : 'Đã đủ 15 giây! Chị thổi nến để gửi điều ước đi nhé ✨';
+
+          if (prompts[remaining]) wishGuide.textContent = prompts[remaining];
+
+          if (remaining <= 0) {
+            clearInterval(wishInterval);
+            canBlow = true;
+            countdownBadge.classList.add('hidden');
+            btnBlowNow.classList.remove('hidden');
+            wishGuide.textContent = '✨ Điều ước đã sẵn sàng! Chị chạm vào ngọn nến hoặc nút bên dưới để thổi nến nhé!';
+          }
+        }, 1000);
+      });
+
+      function blowOutCandles() {
+        if (!candlesLit) return;
+        candlesLit = false;
+        clearInterval(wishInterval);
+
+        // Spawn realistic smoke puffs from both candles
+        const r = cakeWrap.getBoundingClientRect();
+        const cx = (r.width || 440) / 2;
+        const topY = (r.height || 320) * 0.78 - 124;
+        [-18, 18].forEach((offset) => {
+          for (let i = 0; i < 10; i++) {
+            smokeParticles.push({
+              x: cx + offset + (Math.random() - 0.5) * 6,
+              y: topY - 46,
+              vx: (Math.random() - 0.5) * 0.8,
+              vy: -0.8 - Math.random() * 1.2,
+              r: 4 + Math.random() * 4,
+              alpha: 0.75
+            });
+          }
+        });
+
+        btnStartWish.classList.add('hidden');
+        btnBlowNow.classList.add('hidden');
+        wishProgressWrap.classList.add('hidden');
+        countdownBadge.classList.add('hidden');
+        wishGuide.textContent = '🎉 Tuyệt vời! Pháo hoa đang nở rực rỡ mừng tuổi 20 của chị...';
+
+        wishDimOverlay.classList.replace('opacity-100', 'opacity-0');
+        launchGrandCelebration();
+
+        // AFTER 1.8 SECONDS -> BOOM! DRAMATIC BLACKOUT PLOT TWIST!
+        setTimeout(() => {
+          triggerBlackoutSurprise();
+        }, 1800);
+      }
+
+      btnBlowNow.addEventListener('click', blowOutCandles);
+      cakeCanvas.addEventListener('click', () => {
+        if (canBlow || btnStartWish.classList.contains('hidden')) {
+          blowOutCandles();
+        }
+      });
+
+      // =========================================================
+      // 8. DRAMATIC BLACKOUT SAD CAT & SHIN-CHAN BOWL GIFT CANVAS
+      // =========================================================
+      const rescueCanvas = document.getElementById('rescue-cat-canvas');
+      const rescueCtx = rescueCanvas.getContext('2d');
+      const shinCanvas = document.getElementById('shin-bowl-canvas');
+      const shinCtx = shinCanvas.getContext('2d');
+      let rescueTime = 0;
+      let shinTime = 0;
+
+      function resizeRescueCat() {
+        const p = rescueCanvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        rescueCanvas.width = (p.width || 340) * dpr;
+        rescueCanvas.height = (p.height || 256) * dpr;
+        rescueCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function resizeShinBowl() {
+        const p = shinCanvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        shinCanvas.width = (p.width || 420) * dpr;
+        shinCanvas.height = (p.height || 288) * dpr;
+        shinCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function triggerBlackoutSurprise() {
+        appBody.classList.add('shake-hit');
+        setTimeout(() => appBody.classList.remove('shake-hit'), 500);
+        wishDimOverlay.classList.replace('opacity-0', 'opacity-100');
+        cakeNormalView.classList.add('hidden');
+        blackoutRescueView.classList.remove('hidden');
+        resizeRescueCat();
+      }
+
+      // Render Sad Teary Cat in Dark Flashlight Spotlight
+      function renderRescueCat() {
+        const p = rescueCanvas.parentElement.getBoundingClientRect();
+        const w = p.width || 340;
+        const h = p.height || 256;
+        rescueCtx.clearRect(0, 0, w, h);
+
+        rescueTime += 0.04;
+        const shiverX = Math.sin(rescueTime * 9) * 2.2;
+        const cx = w / 2 + shiverX;
+        const cy = h * 0.58;
+
+        // Flickering dim flashlight cone in darkness
+        const spot = rescueCtx.createRadialGradient(cx, cy - 15, 10, cx, cy - 10, 130);
+        spot.addColorStop(0, 'rgba(254, 240, 138, 0.25)');
+        spot.addColorStop(0.6, 'rgba(244, 63, 94, 0.08)');
+        spot.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        rescueCtx.fillStyle = spot;
+        rescueCtx.beginPath();
+        rescueCtx.arc(cx, cy - 10, 130, 0, Math.PI * 2);
+        rescueCtx.fill();
+
+        // Body
+        rescueCtx.fillStyle = '#E5D3C5';
+        rescueCtx.strokeStyle = '#573F38';
+        rescueCtx.lineWidth = 2.4;
+        rescueCtx.beginPath();
+        rescueCtx.ellipse(cx, cy + 34, 46, 40, 0, 0, Math.PI * 2);
+        rescueCtx.fill();
+        rescueCtx.stroke();
+
+        // Drooping sad ears (flattened down)
+        drawCatEarOn(rescueCtx, cx - 44, cy - 46, -1, -0.52);
+        drawCatEarOn(rescueCtx, cx + 44, cy - 46, 1, 0.52);
+
+        // Fluffy Head
+        drawFluffyHeadOn(rescueCtx, cx, cy - 26, 58, 48);
+
+        // Sad slanted eyebrows (/  \)
+        rescueCtx.strokeStyle = '#4A312F';
+        rescueCtx.lineWidth = 3;
+        rescueCtx.lineCap = 'round';
+        rescueCtx.beginPath();
+        rescueCtx.moveTo(cx - 32, cy - 36);
+        rescueCtx.lineTo(cx - 14, cy - 42);
+        rescueCtx.moveTo(cx + 32, cy - 36);
+        rescueCtx.lineTo(cx + 14, cy - 42);
+        rescueCtx.stroke();
+
+        // Huge watery pleading puppy/kitty eyes with wobbling tear drops!
+        [-21, 21].forEach((ex) => {
+          rescueCtx.fillStyle = '#261515';
+          rescueCtx.beginPath();
+          rescueCtx.ellipse(cx + ex, cy - 25, 12, 13.5, 0, 0, Math.PI * 2);
+          rescueCtx.fill();
+
+          // Wobbling big white catchlights
+          const wob = Math.sin(rescueTime * 4) * 1.2;
+          rescueCtx.fillStyle = '#FFFFFF';
+          rescueCtx.beginPath();
+          rescueCtx.arc(cx + ex - 3.5 + wob, cy - 29, 4.5, 0, Math.PI * 2);
+          rescueCtx.arc(cx + ex + 4, cy - 21, 2.5, 0, Math.PI * 2);
+          rescueCtx.fill();
+
+          // Pooling blue-cyan tear at bottom of eye + falling tear drop
+          rescueCtx.fillStyle = '#38BDF8';
+          rescueCtx.beginPath();
+          rescueCtx.ellipse(cx + ex, cy - 13, 9, 3.5, 0, 0, Math.PI * 2);
+          rescueCtx.fill();
+
+          const tearY = (rescueTime * 18 + (ex > 0 ? 12 : 0)) % 28;
+          rescueCtx.beginPath();
+          rescueCtx.arc(cx + ex + (ex > 0 ? 7 : -7), cy - 10 + tearY, 3, 0, Math.PI * 2);
+          rescueCtx.fill();
+        });
+
+        // Trembling sad inverted 'ʌ' mouth
+        rescueCtx.strokeStyle = '#593D3B';
+        rescueCtx.lineWidth = 2.5;
+        rescueCtx.beginPath();
+        rescueCtx.arc(cx, cy - 4, 6, Math.PI * 1.15, Math.PI * 1.85);
+        rescueCtx.stroke();
+
+        // Paws clutching a mysterious gift box in the dark
+        rescueCtx.fillStyle = '#FB7185';
+        rescueCtx.strokeStyle = '#FDE047';
+        rescueCtx.lineWidth = 2;
+        rescueCtx.beginPath();
+        rescueCtx.roundRect(cx - 22, cy + 12, 44, 32, 6);
+        rescueCtx.fill();
+        rescueCtx.stroke();
+        drawPawWithBeansOn(rescueCtx, cx - 24, cy + 24, 0.3, false);
+        drawPawWithBeansOn(rescueCtx, cx + 24, cy + 24, -0.3, false);
+
+        requestAnimationFrame(renderRescueCat);
+      }
+
+      // Render Happy Cat + 3D Crayon Shin-chan Bowl Gift
+      function renderShinBowlScene() {
+        const p = shinCanvas.parentElement.getBoundingClientRect();
+        const w = p.width || 420;
+        const h = p.height || 288;
+        shinCtx.clearRect(0, 0, w, h);
+
+        shinTime += 0.03;
+        const bounce = Math.abs(Math.sin(shinTime * 3)) * 6;
+
+        // 1. Happy Cheering Cat on the Left Side
+        const catX = w * 0.27;
+        const catY = h * 0.58 - bounce;
+        shinCtx.save();
+        shinCtx.translate(catX, catY);
+        shinCtx.scale(0.76, 0.76);
+
+        drawCatEarOn(shinCtx, -42, -56, -1, Math.sin(shinTime * 4) * 0.08);
+        drawCatEarOn(shinCtx, 42, -56, 1, -Math.sin(shinTime * 4) * 0.08);
+        drawFluffyHeadOn(shinCtx, 0, -24, 64, 52);
+
+        // Happy '^' eyes
+        drawExpressiveEyeOn(shinCtx, -22, -25, 0, 0, 'petHead', false);
+        drawExpressiveEyeOn(shinCtx, 22, -25, 0, 0, 'petHead', false);
+
+        // Blush & big happy open mouth
+        shinCtx.fillStyle = 'rgba(251, 113, 133, 0.45)';
+        shinCtx.beginPath();
+        shinCtx.ellipse(-36, -14, 12, 7, 0, 0, Math.PI * 2);
+        shinCtx.ellipse(36, -14, 12, 7, 0, 0, Math.PI * 2);
+        shinCtx.fill();
+
+        shinCtx.fillStyle = '#FB7185';
+        shinCtx.strokeStyle = '#593D3B';
+        shinCtx.lineWidth = 2.4;
+        shinCtx.beginPath();
+        shinCtx.moveTo(-9, -10);
+        shinCtx.quadraticCurveTo(0, 4, 9, -10);
+        shinCtx.closePath();
+        shinCtx.fill();
+        shinCtx.stroke();
+
+        // Cheering raised paws with pink toe beans
+        drawPawWithBeansOn(shinCtx, -44, -8 - Math.sin(shinTime * 6) * 8, -0.4, true);
+        drawPawWithBeansOn(shinCtx, 44, -8 + Math.sin(shinTime * 6) * 8, 0.4, true);
+        shinCtx.restore();
+
+        // 2. 3D CRAYON SHIN-CHAN CERAMIC BOWL ON THE RIGHT SIDE
+        const bx = w * 0.67;
+        const by = h * 0.54 + Math.sin(shinTime * 2.2) * 4;
+
+        // Radiant golden halo behind the Shin-chan bowl
+        const glow = shinCtx.createRadialGradient(bx, by, 10, bx, by, 98);
+        glow.addColorStop(0, 'rgba(253, 224, 71, 0.55)');
+        glow.addColorStop(0.6, 'rgba(251, 113, 133, 0.22)');
+        glow.addColorStop(1, 'rgba(253, 224, 71, 0)');
+        shinCtx.fillStyle = glow;
+        shinCtx.beginPath();
+        shinCtx.arc(bx, by, 98, 0, Math.PI * 2);
+        shinCtx.fill();
+
+        // Bowl Contact Shadow
+        shinCtx.fillStyle = 'rgba(120, 53, 15, 0.24)';
+        shinCtx.beginPath();
+        shinCtx.ellipse(bx, by + 64, 68, 15, 0, 0, Math.PI * 2);
+        shinCtx.fill();
+
+        // Ceramic Spoon sticking out of the bowl
+        shinCtx.save();
+        shinCtx.translate(bx + 42, by - 38);
+        shinCtx.rotate(0.45);
+        shinCtx.fillStyle = '#FFFBEB';
+        shinCtx.strokeStyle = '#78350F';
+        shinCtx.lineWidth = 2.5;
+        shinCtx.beginPath();
+        shinCtx.roundRect(-6, -34, 12, 48, 6);
+        shinCtx.fill();
+        shinCtx.stroke();
+        shinCtx.restore();
+
+        // Bowl Foot Ring (Đế bát gốm)
+        shinCtx.fillStyle = '#FDE047';
+        shinCtx.strokeStyle = '#78350F';
+        shinCtx.lineWidth = 2.5;
+        shinCtx.beginPath();
+        shinCtx.roundRect(bx - 36, by + 44, 72, 14, 6);
+        shinCtx.fill();
+        shinCtx.stroke();
+
+        // 3D Hemispherical Ceramic Bowl Body (Signature Shin-chan Red & Pastel Yellow)
+        const bowlGrad = shinCtx.createRadialGradient(bx - 28, by - 10, 10, bx, by + 5, 85);
+        bowlGrad.addColorStop(0, '#FCA5A5');
+        bowlGrad.addColorStop(0.35, '#EF4444');
+        bowlGrad.addColorStop(1, '#991B1B');
+        shinCtx.fillStyle = bowlGrad;
+        shinCtx.beginPath();
+        shinCtx.moveTo(bx - 76, by - 22);
+        shinCtx.bezierCurveTo(bx - 76, by + 54, bx + 76, by + 54, bx + 76, by - 22);
+        shinCtx.closePath();
+        shinCtx.fill();
+        shinCtx.stroke();
+
+        // Bowl Inner Rim (3D Top Opening Ellipse - Glossy Cream Ceramic)
+        shinCtx.fillStyle = '#FFFBEB';
+        shinCtx.beginPath();
+        shinCtx.ellipse(bx, by - 22, 76, 20, 0, 0, Math.PI * 2);
+        shinCtx.fill();
+        shinCtx.stroke();
+
+        shinCtx.fillStyle = '#FEF3C7';
+        shinCtx.beginPath();
+        shinCtx.ellipse(bx, by - 20, 68, 15, 0, 0, Math.PI * 2);
+        shinCtx.fill();
+
+        // Chocobi Green/Yellow Star Patterns on the Red Bowl Sides
+        shinCtx.fillStyle = '#FDE047';
+        shinCtx.font = '16px sans-serif';
+        shinCtx.textAlign = 'center';
+        shinCtx.fillText('⭐', bx - 54, by + 12);
+        shinCtx.fillText('⭐', bx + 54, by + 12);
+
+        // SCULPTED 3D CRAYON SHIN-CHAN FACE BADGE ON FRONT OF THE BOWL!
+        const sx = bx;
+        const sy = by + 12;
+
+        // Shin-chan's iconic chubby potato-shaped cheek silhouette!
+        shinCtx.fillStyle = '#FFE4C4';
+        shinCtx.strokeStyle = '#451A03';
+        shinCtx.lineWidth = 2.6;
+        shinCtx.beginPath();
+        // Forehead & left chubby bulging cheek
+        shinCtx.moveTo(sx - 26, sy - 16);
+        shinCtx.bezierCurveTo(sx - 24, sy - 32, sx + 22, sy - 32, sx + 26, sy - 14);
+        // Right ear
+        shinCtx.bezierCurveTo(sx + 34, sy - 12, sx + 34, sy + 4, sx + 26, sy + 6);
+        // Bottom chin & BIG signature chubby left cheek pouch
+        shinCtx.bezierCurveTo(sx + 22, sy + 22, sx - 10, sy + 24, sx - 28, sy + 18);
+        shinCtx.bezierCurveTo(sx - 42, sy + 14, sx - 38, sy - 10, sx - 26, sy - 16);
+        shinCtx.closePath();
+        shinCtx.fill();
+        shinCtx.stroke();
+
+        // Shin-chan's Crew-cut Black Hair
+        shinCtx.fillStyle = '#1C1917';
+        shinCtx.beginPath();
+        shinCtx.moveTo(sx - 25, sy - 15);
+        shinCtx.bezierCurveTo(sx - 22, sy - 33, sx + 22, sy - 33, sx + 26, sy - 14);
+        shinCtx.quadraticCurveTo(sx, sy - 22, sx - 25, sy - 15);
+        shinCtx.fill();
+
+        // Shin-chan's ICONIC THICK DOUBLE-ARCH BLACK EYEBROWS (Lông mày sâu róm huyền thoại!)
+        shinCtx.strokeStyle = '#1C1917';
+        shinCtx.lineWidth = 6.5;
+        shinCtx.lineCap = 'round';
+        shinCtx.lineJoin = 'round';
+        [-13, 11].forEach((ex) => {
+          shinCtx.beginPath();
+          shinCtx.moveTo(sx + ex - 8, sy - 16);
+          shinCtx.quadraticCurveTo(sx + ex, sy - 24, sx + ex + 8, sy - 15);
+          shinCtx.stroke();
+        });
+
+        // Shin-chan's big round eyes with white centers
+        [-12, 11].forEach((ex) => {
+          shinCtx.fillStyle = '#1C1917';
+          shinCtx.beginPath();
+          shinCtx.arc(sx + ex, sy - 5, 5.5, 0, Math.PI * 2);
+          shinCtx.fill();
+          shinCtx.fillStyle = '#FFFFFF';
+          shinCtx.beginPath();
+          shinCtx.arc(sx + ex, sy - 5, 2.4, 0, Math.PI * 2);
+          shinCtx.fill();
+        });
+
+        // Rosy blush on chubby left cheek + cheerful 'o' mouth
+        shinCtx.fillStyle = 'rgba(244, 63, 94, 0.45)';
+        shinCtx.beginPath();
+        shinCtx.ellipse(sx - 24, sy + 4, 8, 5, 0, 0, Math.PI * 2);
+        shinCtx.fill();
+
+        shinCtx.fillStyle = '#E11D48';
+        shinCtx.beginPath();
+        shinCtx.ellipse(sx - 2, sy + 9, 4.5, 6, 0, 0, Math.PI * 2);
+        shinCtx.fill();
+        shinCtx.stroke();
+
+        // Glossy ceramic highlight on side of bowl
+        shinCtx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+        shinCtx.lineWidth = 4;
+        shinCtx.lineCap = 'round';
+        shinCtx.beginPath();
+        shinCtx.arc(bx, by - 10, 62, 0.72 * Math.PI, 0.88 * Math.PI);
+        shinCtx.stroke();
+
+        // Label Pill Under Bowl
+        shinCtx.fillStyle = '#FFF1F2';
+        shinCtx.strokeStyle = '#FB7185';
+        shinCtx.lineWidth = 1.5;
+        shinCtx.beginPath();
+        shinCtx.roundRect(bx - 72, by + 56, 144, 22, 11);
+        shinCtx.fill();
+        shinCtx.stroke();
+        shinCtx.fillStyle = '#E11D48';
+        shinCtx.font = 'bold 11px sans-serif';
+        shinCtx.textAlign = 'center';
+        shinCtx.fillText('🍲 Bát Shin Cậu Bé Bút Chì', bx, by + 71);
+
+        requestAnimationFrame(renderShinBowlScene);
+      }
+
+      // Rescue Cat Button Action
+      function rescueTheCat() {
+        wishDimOverlay.classList.replace('opacity-100', 'opacity-0');
+        blackoutRescueView.classList.add('hidden');
+        shinGiftView.classList.remove('hidden');
+        resizeShinBowl();
+        launchGrandCelebration();
+      }
+
+      document.getElementById('btn-rescue-cat').addEventListener('click', rescueTheCat);
+      rescueCanvas.addEventListener('click', rescueTheCat);
+
+      document.getElementById('btn-replay-cake').addEventListener('click', () => {
+        shinGiftView.classList.add('hidden');
+        cakeNormalView.classList.remove('hidden');
+        candlesLit = true;
+        canBlow = false;
+        btnStartWish.classList.remove('hidden');
+        wishGuide.textContent = 'Chị bấm nút bên dưới để dành trọn 15 giây nhắm mắt hoặc nhìn vào ngọn nến và gửi gắm điều ước tuổi 20 của chị nhé.';
+      });
+
+      // =========================================================
+      // 9. PAGE 5: RUNAWAY 'NO' BUTTON (JUMPS 5-6 TIMES THEN VANISHES!)
+      // =========================================================
+      const btnYes = document.getElementById('btn-yes');
+      const btnNo = document.getElementById('btn-no');
+      const choiceArena = document.getElementById('choice-arena');
+      const runawayTease = document.getElementById('runaway-tease');
+      const yesCelebration = document.getElementById('yes-celebration');
+
+      let noDodgeCount = 0;
+      const MAX_DODGES = 6; // Jumps 5 times, disappears on the 6th!
+      const teaseLines = [
+        'Lần 1: Ơ kìa! Sao chị lại định bấm nút Không thế 😼',
+        'Lần 2: Nút Không biết chạy đó chị ơi, bấm nút màu hồng bên kia cơ!',
+        'Lần 3: Bé Mèo đang giữ nút Không chạy trốn rồi nha 🐾',
+        'Lần 4: Long đang chờ câu trả lời Có từ chị đó 🥺',
+        'Lần 5: Nút Không sắp hết sức chạy rồi, nút Có to đùng rồi kìa 💖',
+        '💨 BÙM! Nút Không đã tự bốc hơi sau 6 lần chạy trốn! Giờ chỉ còn nút Có thôi chị ơi ✨'
+      ];
+
+      function dodgeNoButton(e) {
+        if (e) e.preventDefault();
+        noDodgeCount += 1;
+
+        // Grow the YES button progressively
+        const yesScale = Math.min(1.55, 1 + noDodgeCount * 0.09);
+        btnYes.style.transform = `scale(${yesScale})`;
+
+        if (noDodgeCount >= MAX_DODGES) {
+          // After 5-6 jumps, vanish completely with confetti!
+          btnNo.style.transform = 'scale(0) rotate(25deg)';
+          btnNo.style.opacity = '0';
+          btnNo.style.pointerEvents = 'none';
+          setTimeout(() => btnNo.classList.add('hidden'), 220);
+          runawayTease.textContent = teaseLines[5];
+          spawnConfetti(35);
+          return;
+        }
+
+        // Move the NO button to a random safe position inside the arena
+        const arenaRect = choiceArena.getBoundingClientRect();
+        const btnRect = btnNo.getBoundingClientRect();
+        const maxX = Math.max(20, arenaRect.width - btnRect.width - 24);
+        const maxY = Math.max(20, arenaRect.height - btnRect.height - 24);
+
+        const randX = 12 + Math.random() * maxX;
+        const randY = 12 + Math.random() * maxY;
+
+        btnNo.style.position = 'absolute';
+        btnNo.style.left = `${randX}px`;
+        btnNo.style.top = `${randY}px`;
+
+        const shrink = Math.max(0.72, 1 - noDodgeCount * 0.05);
+        btnNo.style.transform = `scale(${shrink})`;
+
+        runawayTease.textContent = teaseLines[noDodgeCount - 1];
+      }
+
+      btnNo.addEventListener('pointerenter', dodgeNoButton);
+      btnNo.addEventListener('pointerdown', dodgeNoButton);
+      btnNo.addEventListener('click', dodgeNoButton);
+
+      btnYes.addEventListener('click', () => {
+        choiceArena.classList.add('hidden');
+        runawayTease.classList.add('hidden');
+        yesCelebration.classList.remove('hidden');
+        launchGrandCelebration();
+      });
+
+      // =========================================================
+      // 10. INITIALIZE JOURNEY ON GIFT OPEN
+      // =========================================================
+      let loopsStarted = false;
+      function startJourney() {
+        page0.classList.add('hidden');
+        pagesWrapper.classList.remove('hidden');
+        topBar.classList.remove('hidden');
+        startMusic();
+        spawnConfetti(80);
+        goToStep(1);
+        if (!loopsStarted) {
+          loopsStarted = true;
+          resizeCat();
+          resizeCake3D();
+          resizeRescueCat();
+          resizeShinBowl();
+          window.addEventListener('resize', () => {
+            resizeCat();
+            resizeCake3D();
+            resizeRescueCat();
+            resizeShinBowl();
+          });
+          animateCat();
+          renderCake3D();
+          renderRescueCat();
+          renderShinBowlScene();
+        }
+      }
+      document.getElementById('start-btn').addEventListener('click', startJourney);
+      document.getElementById('open-gift-btn').addEventListener('click', startJourney);
+    })();
+  </script>
+</body>
+</html>
